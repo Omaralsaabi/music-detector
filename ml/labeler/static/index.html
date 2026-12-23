@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musicless · Music labeller</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="wordmark">Musicless</span><span class="sub">Music labeller</span></div>
+  <div class="progress" id="progress"></div>
+  <label class="annotator">Your name <input id="annotator" placeholder="name" maxlength="64"></label>
+  <button class="pill ghost" id="helpButton" title="Guide and shortcuts (?)">Guide</button>
+  <button class="pill" id="addButton">Add videos</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="filters">
+      <select id="filter">
+        <option value="all">All clips</option>
+        <option value="todo">To do</option>
+        <option value="done">Done</option>
+        <option value="skipped">Skipped</option>
+      </select>
+    </div>
+    <ol id="clipList" class="clip-list"></ol>
+  </aside>
+
+  <main id="main">
+    <section id="empty" class="empty">
+      <h1>Label where music is.</h1>
+      <p>Add a few YouTube videos to start. Each one is cut into short excerpts; you listen to each excerpt
+        and mark every stretch where you can hear music. The model's guesses are drawn under the
+        spectrogram to help, but your ears decide.</p>
+      <button class="pill" id="emptyAdd">Add videos</button>
+    </section>
+
+    <section id="editor" class="editor" hidden>
+      <div class="clip-head">
+        <div>
+          <h1 id="clipTitle"></h1>
+          <div class="clip-sub"><a id="clipLink" target="_blank" rel="noopener"></a> <span id="clipInfo"></span></div>
+        </div>
+        <div class="clip-fields">
+          <label>Language
+            <select id="language">
+              <option value="">—</option><option value="ar">Arabic</option><option value="en">English</option>
+              <option value="mixed">Mixed</option><option value="other">Other</option><option value="none">No speech</option>
+            </select>
+          </label>
+          <label>Genre <select id="genre"></select></label>
+        </div>
+      </div>
+
+      <canvas id="overview" class="overview" title="Click to jump"></canvas>
+      <div class="detail-wrap"><canvas id="detail" class="detail"></canvas></div>
+
+      <div class="transport">
+        <button class="round" id="play" title="Play / pause (space)">▶</button>
+        <span class="time" id="time">0:00.0 / 0:00</span>
+        <div class="seg" id="speed" title="Speed (1–4)">
+          <button data-v="1" class="on">1×</button><button data-v="1.25">1.25×</button>
+          <button data-v="1.5">1.5×</button><button data-v="2">2×</button>
+        </div>
+        <div class="seg" id="boost" title="Volume boost for quiet music (B)">
+          <button data-v="0" class="on">+0 dB</button><button data-v="6">+6</button>
+          <button data-v="12">+12</button><button data-v="18">+18</button>
+        </div>
+        <div class="seg" id="zoom" title="Zoom (Z / X)">
+          <button data-v="10">10 s</button><button data-v="30" class="on">30 s</button>
+          <button data-v="60">1 min</button><button data-v="180">3 min</button>
+        </div>
+        <span class="coverage" id="coverage" title="How much of the clip you have listened to"></span>
+      </div>
+
+      <div class="tools">
+        <span class="tools-label">Mark</span>
+        <button class="chip music on" data-type="music" title="Instruments, beats, percussion (M)"><b>M</b> Music</button>
+        <button class="chip singing" data-type="singing" title="A melody sung or recited with no instruments: a cappella nasheed, recitation, adhan (N)"><b>N</b> Nasheed / recitation</button>
+        <button class="chip unsure" data-type="unsure" title="Can't tell (U)"><b>U</b> Unsure</button>
+        <span class="recording" id="recording" hidden></span>
+        <span class="spacer"></span>
+        <button class="pill ghost" id="suggest" title="Fill in the model's guesses as editable regions (A)">Use model's guesses</button>
+        <button class="pill ghost" id="clear">Clear</button>
+      </div>
+
+      <div class="bottom">
+        <div class="regions">
+          <table>
+            <thead><tr><th>From</th><th>To</th><th>Type</th><th></th></tr></thead>
+            <tbody id="regionRows"></tbody>
+          </table>
+          <p class="hint" id="noRegions">No marks yet. If this clip has no music at all, that is a fine answer: press <b>Done</b>.</p>
+        </div>
+        <div class="finish">
+          <textarea id="notes" placeholder="Notes (optional): anything odd about this clip"></textarea>
+          <div class="finish-buttons">
+            <span class="saved" id="saved"></span>
+            <button class="pill ghost" id="skip" title="Can't label this one">Skip</button>
+            <button class="pill" id="done" title="Mark done and open the next clip (Enter)">Done · next clip</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="addDialog" class="dialog">
+  <form method="dialog" id="addForm">
+    <h2>Add videos</h2>
+    <p class="muted">Paste YouTube links or ids, one per line. Each video is downloaded once and cut into excerpts
+      spread from its start to its end, so intros and outros are included.</p>
+    <textarea id="sources" rows="6" placeholder="https://www.youtube.com/watch?v=…&#10;https://youtu.be/…"></textarea>
+    <div class="row">
+      <label>Excerpt length <select id="minutes"><option value="3">3 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select></label>
+      <label>Excerpts per video <select id="excerpts"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></label>
+      <label>Language <select id="addLanguage"><option value="">—</option><option value="ar">Arabic</option><option value="en">English</option><option value="mixed">Mixed</option><option value="other">Other</option></select></label>
+      <label>Genre <select id="addGenre"></select></label>
+    </div>
+    <pre class="log" id="jobLog" hidden></pre>
+    <div class="row end">
+      <button class="pill ghost" value="cancel" formnovalidate>Close</button>
+      <button class="pill" id="addStart" value="default">Add</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="helpDialog" class="dialog wide">
+  <form method="dialog">
+    <h2>What to mark</h2>
+    <div class="guide">
+      <div>
+        <h3><span class="dot music"></span> Music</h3>
+        <p>Any instrument, beat, synth, drum or percussion (duff and daf included), backing track, jingle,
+          ringtone or musical sting, <b>at any loudness</b>. Quiet background music under talking counts. If you
+          only hear it with the boost on, it still counts.</p>
+        <h3><span class="dot singing"></span> Nasheed / recitation</h3>
+        <p>A melody carried by voices alone, with <b>no instruments at all</b>: a cappella nasheed, Quran
+          recitation, the adhan, chanting, any a cappella song. If there is any instrument or beat behind the
+          voice, duff included, mark Music instead. Talking never gets this mark.</p>
+        <h3><span class="dot unsure"></span> Unsure</h3>
+        <p>You really can't tell, for example a sound effect that might be musical.</p>
+        <h3>Leave unmarked</h3>
+        <p>Talking of every kind (lessons, podcasts, interviews, news, sermons), laughter, applause, crowds,
+          wind, traffic, room noise, sound effects, silence. A clip that is all talking needs no marks at all.</p>
+        <h3>Edges</h3>
+        <p>Mark from where the music becomes audible to where it stops. Within a quarter of a second is
+          plenty. Fades: mark until you can no longer hear it.</p>
+      </div>
+      <div>
+        <h3>Keys</h3>
+        <table class="keys">
+          <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+          <tr><td><kbd>M</kbd> <kbd>N</kbd> <kbd>U</kbd></td><td>Start a mark at the playhead; press again to end it</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Cancel the mark in progress, or deselect</td></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Back / forward 2 s (with <kbd>Shift</kbd>: 10 s)</td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>Speed 1×, 1.25×, 1.5×, 2×</td></tr>
+          <tr><td><kbd>B</kbd></td><td>Volume boost +0 → +6 → +12 → +18 dB</td></tr>
+          <tr><td><kbd>Z</kbd> <kbd>X</kbd></td><td>Zoom in / out</td></tr>
+          <tr><td><kbd>A</kbd></td><td>Use the model's guesses</td></tr>
+          <tr><td><kbd>Delete</kbd></td><td>Delete the selected mark</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Done, next clip</td></tr>
+        </table>
+        <h3>Mouse</h3>
+        <p>Drag on the marks lane to draw a mark of the selected type. Drag a mark's edge to move it. Click a
+          mark to select it. Click the spectrogram or the overview to jump. Scroll sideways to pan;
+          <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + scroll to zoom.</p>
+        <p class="muted">The red curve is the model's guess (0 at the bottom, 1 at the top). It is often wrong
+          under speech: that is what your labels will fix.</p>
+      </div>
+    </div>
+    <div class="row end"><button class="pill" value="ok">Got it</button></div>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

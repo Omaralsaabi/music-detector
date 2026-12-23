@@ -1,0 +1,47 @@
+# OS / Editor / Environment
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+.env
+.env.*
+*.log
+.cache/
+tmp/
+scratch/
+
+# Python / Virtualenvs
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+ml/.venv/
+
+# Local datasets, models, weights & audio media
+.models/
+ml/data/
+ml/runs/
+*.onnx
+!ml/musicdet/**/*.onnx
+*.pt
+*.pth
+*.ckpt
+*.ark
+*.npz
+*.wav
+*.m4a
+*.webm
+*.mp3
+*.u8
+
+# Internal lab notes, helper scripts & superseded Round 2 artifacts
+docs/research/music-detection/round2-finetuning-log.md
+docs/research/music-detection/eval_suite.py
+docs/research/music-detection/make_charts.py
+docs/research/music-detection/results/base_full.json
+docs/research/music-detection/results/base_split.json
+docs/research/music-detection/results/base_per_clip.json
+docs/research/music-detection/results/eval_suite.json
+ml/labeler/agent_assist.py
+*.local.*

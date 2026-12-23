@@ -1,0 +1,5 @@
+.venv/
+data/
+runs/
+*.onnx
+!musicdet/**/*.onnx
