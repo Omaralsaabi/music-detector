@@ -1,0 +1,6097 @@
+{
+  "windowSeconds": 11.888616780045352,
+  "splits": {
+    "train": 54,
+    "val": 15,
+    "test": 12,
+    "test_r3_extra": 4,
+    "test_all": 16,
+    "test_r4_extra": 3,
+    "test_v2_all": 19
+  },
+  "models": {
+    "base": {
+      "sha256": "4ec27ccd86b16c38aec043215d5d2e528c07eb3b7bad8f14d636633166cff137",
+      "sizeBytes": 2390544,
+      "cpuSpeedXRT": 2286.4,
+      "speechDriftMAE": 0.0,
+      "singingDriftMAE": 0.0,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.5571,
+              "recall": 0.6858,
+              "f1": 0.6148
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 90,
+              "passed": 122,
+              "passShare": 0.3675
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.5571,
+              "recall": 0.6858,
+              "f1": 0.6148
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 89,
+              "passed": 123,
+              "passShare": 0.3705
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.5592,
+              "recall": 0.6594,
+              "f1": 0.6052
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 85,
+              "passed": 127,
+              "passShare": 0.3825
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.5597,
+              "recall": 0.6453,
+              "f1": 0.5995
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 86,
+              "passed": 126,
+              "passShare": 0.3795
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.5597,
+              "recall": 0.6453,
+              "f1": 0.5995
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 85,
+              "passed": 127,
+              "passShare": 0.3825
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.5059,
+              "recall": 0.5963,
+              "f1": 0.5474
+            },
+            "windows": {
+              "total": 339,
+              "missed": 8,
+              "falseAlarms": 128,
+              "passed": 68,
+              "passShare": 0.2006
+            },
+            "missedMusicSecondsPerHourOfMusic": 189.61
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.5059,
+              "recall": 0.5963,
+              "f1": 0.5474
+            },
+            "windows": {
+              "total": 339,
+              "missed": 8,
+              "falseAlarms": 125,
+              "passed": 71,
+              "passShare": 0.2094
+            },
+            "missedMusicSecondsPerHourOfMusic": 189.61
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.5078,
+              "recall": 0.5635,
+              "f1": 0.5342
+            },
+            "windows": {
+              "total": 339,
+              "missed": 9,
+              "falseAlarms": 120,
+              "passed": 77,
+              "passShare": 0.2271
+            },
+            "missedMusicSecondsPerHourOfMusic": 216.17
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.5078,
+              "recall": 0.5456,
+              "f1": 0.526
+            },
+            "windows": {
+              "total": 339,
+              "missed": 9,
+              "falseAlarms": 118,
+              "passed": 79,
+              "passShare": 0.233
+            },
+            "missedMusicSecondsPerHourOfMusic": 216.17
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.5078,
+              "recall": 0.5456,
+              "f1": 0.526
+            },
+            "windows": {
+              "total": 339,
+              "missed": 10,
+              "falseAlarms": 116,
+              "passed": 82,
+              "passShare": 0.2419
+            },
+            "missedMusicSecondsPerHourOfMusic": 242.71
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.3663,
+              "recall": 0.9697,
+              "f1": 0.5317
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 35,
+              "passed": 22,
+              "passShare": 0.2973
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.3663,
+              "recall": 0.9697,
+              "f1": 0.5317
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 33,
+              "passed": 24,
+              "passShare": 0.3243
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.3772,
+              "recall": 0.9635,
+              "f1": 0.5421
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 33,
+              "passed": 24,
+              "passShare": 0.3243
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.383,
+              "recall": 0.9589,
+              "f1": 0.5474
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 31,
+              "passed": 26,
+              "passShare": 0.3514
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.383,
+              "recall": 0.9589,
+              "f1": 0.5474
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 30,
+              "passed": 27,
+              "passShare": 0.3649
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.4799,
+              "recall": 0.6308,
+              "f1": 0.5451
+            },
+            "windows": {
+              "total": 413,
+              "missed": 8,
+              "falseAlarms": 163,
+              "passed": 90,
+              "passShare": 0.2179
+            },
+            "missedMusicSecondsPerHourOfMusic": 172.16
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.4799,
+              "recall": 0.6308,
+              "f1": 0.5451
+            },
+            "windows": {
+              "total": 413,
+              "missed": 8,
+              "falseAlarms": 158,
+              "passed": 95,
+              "passShare": 0.23
+            },
+            "missedMusicSecondsPerHourOfMusic": 172.16
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.483,
+              "recall": 0.6005,
+              "f1": 0.5354
+            },
+            "windows": {
+              "total": 413,
+              "missed": 9,
+              "falseAlarms": 153,
+              "passed": 101,
+              "passShare": 0.2446
+            },
+            "missedMusicSecondsPerHourOfMusic": 196.27
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.4839,
+              "recall": 0.5837,
+              "f1": 0.5292
+            },
+            "windows": {
+              "total": 413,
+              "missed": 9,
+              "falseAlarms": 149,
+              "passed": 105,
+              "passShare": 0.2542
+            },
+            "missedMusicSecondsPerHourOfMusic": 196.27
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.4839,
+              "recall": 0.5837,
+              "f1": 0.5292
+            },
+            "windows": {
+              "total": 413,
+              "missed": 10,
+              "falseAlarms": 146,
+              "passed": 109,
+              "passShare": 0.2639
+            },
+            "missedMusicSecondsPerHourOfMusic": 220.37
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1192,
+              "recall": 0.5913,
+              "f1": 0.1984
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 12,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.1192,
+              "recall": 0.5913,
+              "f1": 0.1984
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 12,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.1093,
+              "recall": 0.5288,
+              "f1": 0.1811
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 11,
+              "passed": 30,
+              "passShare": 0.6818
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.1048,
+              "recall": 0.5028,
+              "f1": 0.1734
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1048,
+              "recall": 0.5028,
+              "f1": 0.1734
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 9,
+              "passed": 32,
+              "passShare": 0.7273
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.4665,
+              "recall": 0.6304,
+              "f1": 0.5362
+            },
+            "windows": {
+              "total": 457,
+              "missed": 9,
+              "falseAlarms": 175,
+              "passed": 119,
+              "passShare": 0.2604
+            },
+            "missedMusicSecondsPerHourOfMusic": 180.24
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.4665,
+              "recall": 0.6304,
+              "f1": 0.5362
+            },
+            "windows": {
+              "total": 457,
+              "missed": 9,
+              "falseAlarms": 170,
+              "passed": 124,
+              "passShare": 0.2713
+            },
+            "missedMusicSecondsPerHourOfMusic": 180.24
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.4687,
+              "recall": 0.5998,
+              "f1": 0.5262
+            },
+            "windows": {
+              "total": 457,
+              "missed": 10,
+              "falseAlarms": 164,
+              "passed": 131,
+              "passShare": 0.2867
+            },
+            "missedMusicSecondsPerHourOfMusic": 204.11
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.4692,
+              "recall": 0.5829,
+              "f1": 0.5199
+            },
+            "windows": {
+              "total": 457,
+              "missed": 10,
+              "falseAlarms": 159,
+              "passed": 136,
+              "passShare": 0.2976
+            },
+            "missedMusicSecondsPerHourOfMusic": 204.11
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.4692,
+              "recall": 0.5829,
+              "f1": 0.5199
+            },
+            "windows": {
+              "total": 457,
+              "missed": 11,
+              "falseAlarms": 155,
+              "passed": 141,
+              "passShare": 0.3085
+            },
+            "missedMusicSecondsPerHourOfMusic": 227.97
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9911,
+              "recall": 0.8156,
+              "f1": 0.8948
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 39,
+              "passShare": 0.5735
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.992,
+              "recall": 0.7736,
+              "f1": 0.8693
+            },
+            "windows": {
+              "total": 68,
+              "missed": 1,
+              "falseAlarms": 0,
+              "passed": 40,
+              "passShare": 0.5882
+            },
+            "missedMusicSecondsPerHourOfMusic": 146.47
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 88,
+              "passed": 4,
+              "passShare": 0.0435
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 81,
+              "passed": 11,
+              "passShare": 0.1196
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 57,
+              "passed": 15,
+              "passShare": 0.2083
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 52,
+              "passed": 20,
+              "passShare": 0.2778
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9973,
+              "recall": 0.5768,
+              "f1": 0.7309
+            },
+            "windows": {
+              "total": 162,
+              "missed": 8,
+              "falseAlarms": 0,
+              "passed": 42,
+              "passShare": 0.2593
+            },
+            "missedMusicSecondsPerHourOfMusic": 217.52
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9975,
+              "recall": 0.5266,
+              "f1": 0.6893
+            },
+            "windows": {
+              "total": 162,
+              "missed": 9,
+              "falseAlarms": 0,
+              "passed": 43,
+              "passShare": 0.2654
+            },
+            "missedMusicSecondsPerHourOfMusic": 247.99
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7746,
+              "recall": 0.8354,
+              "f1": 0.8038
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 18,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7976,
+              "recall": 0.8004,
+              "f1": 0.799
+            },
+            "windows": {
+              "total": 74,
+              "missed": 1,
+              "falseAlarms": 13,
+              "passed": 22,
+              "passShare": 0.2973
+            },
+            "missedMusicSecondsPerHourOfMusic": 115.55
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1192,
+              "recall": 0.5913,
+              "f1": 0.1984
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 12,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1048,
+              "recall": 0.5028,
+              "f1": 0.1734
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 9,
+              "passed": 32,
+              "passShare": 0.7273
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.5541,
+            "p": 0.4769,
+            "r": 0.661,
+            "miss": 5,
+            "fa": 171,
+            "passShare": 0.1913
+          },
+          "m30": {
+            "f1": 0.5541,
+            "p": 0.4769,
+            "r": 0.661,
+            "miss": 5,
+            "fa": 170,
+            "passShare": 0.1937
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.5496,
+            "p": 0.4784,
+            "r": 0.6459,
+            "miss": 7,
+            "fa": 168,
+            "passShare": 0.2034
+          },
+          "m30": {
+            "f1": 0.5496,
+            "p": 0.4784,
+            "r": 0.6459,
+            "miss": 7,
+            "fa": 167,
+            "passShare": 0.2058
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.5451,
+            "p": 0.4799,
+            "r": 0.6308,
+            "miss": 8,
+            "fa": 163,
+            "passShare": 0.2179
+          },
+          "m30": {
+            "f1": 0.5451,
+            "p": 0.4799,
+            "r": 0.6308,
+            "miss": 8,
+            "fa": 158,
+            "passShare": 0.23
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.5403,
+            "p": 0.4813,
+            "r": 0.6157,
+            "miss": 9,
+            "fa": 159,
+            "passShare": 0.23
+          },
+          "m30": {
+            "f1": 0.5403,
+            "p": 0.4813,
+            "r": 0.6157,
+            "miss": 9,
+            "fa": 158,
+            "passShare": 0.2324
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.5354,
+            "p": 0.483,
+            "r": 0.6005,
+            "miss": 9,
+            "fa": 154,
+            "passShare": 0.2421
+          },
+          "m30": {
+            "f1": 0.5354,
+            "p": 0.483,
+            "r": 0.6005,
+            "miss": 9,
+            "fa": 153,
+            "passShare": 0.2446
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.5292,
+            "p": 0.4839,
+            "r": 0.5837,
+            "miss": 9,
+            "fa": 149,
+            "passShare": 0.2542
+          },
+          "m30": {
+            "f1": 0.5292,
+            "p": 0.4839,
+            "r": 0.5837,
+            "miss": 10,
+            "fa": 146,
+            "passShare": 0.2639
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.522,
+            "p": 0.485,
+            "r": 0.5652,
+            "miss": 10,
+            "fa": 144,
+            "passShare": 0.2688
+          },
+          "m30": {
+            "f1": 0.522,
+            "p": 0.485,
+            "r": 0.5652,
+            "miss": 10,
+            "fa": 143,
+            "passShare": 0.2712
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.5131,
+            "p": 0.4852,
+            "r": 0.5444,
+            "miss": 10,
+            "fa": 142,
+            "passShare": 0.2736
+          },
+          "m30": {
+            "f1": 0.5131,
+            "p": 0.4852,
+            "r": 0.5444,
+            "miss": 13,
+            "fa": 140,
+            "passShare": 0.2857
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.29,
+          "edgeGuardPassShare": 0.2622,
+          "oneWinCarryPassShare": 0.2297,
+          "rawMiss": 12,
+          "edgeGuardMiss": 9
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.3295,
+          "edgeGuardPassShare": 0.3039,
+          "oneWinCarryPassShare": 0.2552,
+          "rawMiss": 17,
+          "edgeGuardMiss": 11
+        }
+      }
+    },
+    "v1.0": {
+      "sha256": "37e201dba9f926e43cfb6ab7cf9042f8afef72fbe8c2de430ec684c92747832a",
+      "sizeBytes": 2402593,
+      "cpuSpeedXRT": 2280.1,
+      "speechDriftMAE": 0.0631,
+      "singingDriftMAE": 0.1074,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9224,
+              "recall": 0.827,
+              "f1": 0.8721
+            },
+            "windows": {
+              "total": 332,
+              "missed": 3,
+              "falseAlarms": 64,
+              "passed": 146,
+              "passShare": 0.4398
+            },
+            "missedMusicSecondsPerHourOfMusic": 33.08
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.9224,
+              "recall": 0.827,
+              "f1": 0.8721
+            },
+            "windows": {
+              "total": 332,
+              "missed": 6,
+              "falseAlarms": 61,
+              "passed": 152,
+              "passShare": 0.4578
+            },
+            "missedMusicSecondsPerHourOfMusic": 49.73
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.9429,
+              "recall": 0.8052,
+              "f1": 0.8686
+            },
+            "windows": {
+              "total": 332,
+              "missed": 7,
+              "falseAlarms": 46,
+              "passed": 168,
+              "passShare": 0.506
+            },
+            "missedMusicSecondsPerHourOfMusic": 51.08
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.9509,
+              "recall": 0.7924,
+              "f1": 0.8645
+            },
+            "windows": {
+              "total": 332,
+              "missed": 7,
+              "falseAlarms": 42,
+              "passed": 172,
+              "passShare": 0.5181
+            },
+            "missedMusicSecondsPerHourOfMusic": 51.08
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9509,
+              "recall": 0.7924,
+              "f1": 0.8645
+            },
+            "windows": {
+              "total": 332,
+              "missed": 8,
+              "falseAlarms": 39,
+              "passed": 176,
+              "passShare": 0.5301
+            },
+            "missedMusicSecondsPerHourOfMusic": 58.38
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.8426,
+              "recall": 0.7693,
+              "f1": 0.8043
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 71,
+              "passed": 117,
+              "passShare": 0.3451
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.8426,
+              "recall": 0.7693,
+              "f1": 0.8043
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 71,
+              "passed": 117,
+              "passShare": 0.3451
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.8652,
+              "recall": 0.7364,
+              "f1": 0.7956
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 61,
+              "passed": 127,
+              "passShare": 0.3746
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8772,
+              "recall": 0.7183,
+              "f1": 0.7898
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 53,
+              "passed": 135,
+              "passShare": 0.3982
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8772,
+              "recall": 0.7183,
+              "f1": 0.7898
+            },
+            "windows": {
+              "total": 339,
+              "missed": 1,
+              "falseAlarms": 53,
+              "passed": 136,
+              "passShare": 0.4012
+            },
+            "missedMusicSecondsPerHourOfMusic": 26.54
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.4682,
+              "recall": 0.9569,
+              "f1": 0.6287
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 30,
+              "passed": 27,
+              "passShare": 0.3649
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.4682,
+              "recall": 0.9569,
+              "f1": 0.6287
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 28,
+              "passed": 29,
+              "passShare": 0.3919
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.4914,
+              "recall": 0.9459,
+              "f1": 0.6468
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 26,
+              "passed": 31,
+              "passShare": 0.4189
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.505,
+              "recall": 0.9394,
+              "f1": 0.6569
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 25,
+              "passed": 32,
+              "passShare": 0.4324
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.505,
+              "recall": 0.9394,
+              "f1": 0.6569
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 25,
+              "passed": 32,
+              "passShare": 0.4324
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7731,
+              "recall": 0.7866,
+              "f1": 0.7798
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 101,
+              "passed": 144,
+              "passShare": 0.3487
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7731,
+              "recall": 0.7866,
+              "f1": 0.7798
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 99,
+              "passed": 146,
+              "passShare": 0.3535
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7953,
+              "recall": 0.7558,
+              "f1": 0.775
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 87,
+              "passed": 158,
+              "passShare": 0.3826
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8074,
+              "recall": 0.7387,
+              "f1": 0.7715
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 78,
+              "passed": 167,
+              "passShare": 0.4044
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8074,
+              "recall": 0.7387,
+              "f1": 0.7715
+            },
+            "windows": {
+              "total": 413,
+              "missed": 1,
+              "falseAlarms": 78,
+              "passed": 168,
+              "passShare": 0.4068
+            },
+            "missedMusicSecondsPerHourOfMusic": 24.1
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1455,
+              "recall": 0.74,
+              "f1": 0.2431
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 12,
+              "passed": 28,
+              "passShare": 0.6364
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.1455,
+              "recall": 0.74,
+              "f1": 0.2431
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 12,
+              "passed": 28,
+              "passShare": 0.6364
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.1386,
+              "recall": 0.6626,
+              "f1": 0.2293
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 12,
+              "passed": 28,
+              "passShare": 0.6364
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.1387,
+              "recall": 0.635,
+              "f1": 0.2277
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1387,
+              "recall": 0.635,
+              "f1": 0.2277
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7427,
+              "recall": 0.7861,
+              "f1": 0.7638
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 113,
+              "passed": 172,
+              "passShare": 0.3764
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7427,
+              "recall": 0.7861,
+              "f1": 0.7638
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 111,
+              "passed": 174,
+              "passShare": 0.3807
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7633,
+              "recall": 0.7548,
+              "f1": 0.759
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 99,
+              "passed": 186,
+              "passShare": 0.407
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7749,
+              "recall": 0.7376,
+              "f1": 0.7558
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 89,
+              "passed": 196,
+              "passShare": 0.4289
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7749,
+              "recall": 0.7376,
+              "f1": 0.7558
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 89,
+              "passed": 197,
+              "passShare": 0.4311
+            },
+            "missedMusicSecondsPerHourOfMusic": 23.85
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9645,
+              "recall": 0.8094,
+              "f1": 0.8801
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 6,
+              "passed": 33,
+              "passShare": 0.4853
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9784,
+              "recall": 0.7666,
+              "f1": 0.8597
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 4,
+              "passed": 35,
+              "passShare": 0.5147
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 55,
+              "passed": 37,
+              "passShare": 0.4022
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 48,
+              "passed": 44,
+              "passShare": 0.4783
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 26,
+              "passed": 46,
+              "passShare": 0.6389
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 14,
+              "passed": 58,
+              "passShare": 0.8056
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9826,
+              "recall": 0.7792,
+              "f1": 0.8691
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 5,
+              "passed": 29,
+              "passShare": 0.179
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9858,
+              "recall": 0.7319,
+              "f1": 0.8401
+            },
+            "windows": {
+              "total": 162,
+              "missed": 1,
+              "falseAlarms": 4,
+              "passed": 31,
+              "passShare": 0.1914
+            },
+            "missedMusicSecondsPerHourOfMusic": 30.44
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7686,
+              "recall": 0.8146,
+              "f1": 0.791
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 15,
+              "passed": 19,
+              "passShare": 0.2568
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7839,
+              "recall": 0.7643,
+              "f1": 0.774
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 12,
+              "passed": 22,
+              "passShare": 0.2973
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1455,
+              "recall": 0.74,
+              "f1": 0.2431
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 12,
+              "passed": 28,
+              "passShare": 0.6364
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1387,
+              "recall": 0.635,
+              "f1": 0.2277
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.7817,
+            "p": 0.7518,
+            "r": 0.814,
+            "miss": 0,
+            "fa": 120,
+            "passShare": 0.3027
+          },
+          "m30": {
+            "f1": 0.7817,
+            "p": 0.7518,
+            "r": 0.814,
+            "miss": 0,
+            "fa": 116,
+            "passShare": 0.3123
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.781,
+            "p": 0.7625,
+            "r": 0.8003,
+            "miss": 0,
+            "fa": 113,
+            "passShare": 0.3196
+          },
+          "m30": {
+            "f1": 0.781,
+            "p": 0.7625,
+            "r": 0.8003,
+            "miss": 0,
+            "fa": 106,
+            "passShare": 0.3366
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.7798,
+            "p": 0.7731,
+            "r": 0.7866,
+            "miss": 0,
+            "fa": 101,
+            "passShare": 0.3487
+          },
+          "m30": {
+            "f1": 0.7798,
+            "p": 0.7731,
+            "r": 0.7866,
+            "miss": 0,
+            "fa": 99,
+            "passShare": 0.3535
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.7781,
+            "p": 0.7841,
+            "r": 0.7721,
+            "miss": 0,
+            "fa": 97,
+            "passShare": 0.3584
+          },
+          "m30": {
+            "f1": 0.7781,
+            "p": 0.7841,
+            "r": 0.7721,
+            "miss": 0,
+            "fa": 92,
+            "passShare": 0.3705
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.775,
+            "p": 0.7953,
+            "r": 0.7558,
+            "miss": 0,
+            "fa": 87,
+            "passShare": 0.3826
+          },
+          "m30": {
+            "f1": 0.775,
+            "p": 0.7953,
+            "r": 0.7558,
+            "miss": 0,
+            "fa": 87,
+            "passShare": 0.3826
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.7715,
+            "p": 0.8074,
+            "r": 0.7387,
+            "miss": 0,
+            "fa": 78,
+            "passShare": 0.4044
+          },
+          "m30": {
+            "f1": 0.7715,
+            "p": 0.8074,
+            "r": 0.7387,
+            "miss": 1,
+            "fa": 78,
+            "passShare": 0.4068
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.7654,
+            "p": 0.8185,
+            "r": 0.7188,
+            "miss": 1,
+            "fa": 75,
+            "passShare": 0.414
+          },
+          "m30": {
+            "f1": 0.7654,
+            "p": 0.8185,
+            "r": 0.7188,
+            "miss": 2,
+            "fa": 75,
+            "passShare": 0.4165
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.7576,
+            "p": 0.8322,
+            "r": 0.6953,
+            "miss": 1,
+            "fa": 71,
+            "passShare": 0.4237
+          },
+          "m30": {
+            "f1": 0.7576,
+            "p": 0.8322,
+            "r": 0.6953,
+            "miss": 2,
+            "fa": 67,
+            "passShare": 0.4358
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.4176,
+          "edgeGuardPassShare": 0.3805,
+          "oneWinCarryPassShare": 0.3364,
+          "rawMiss": 2,
+          "edgeGuardMiss": 0
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.4617,
+          "edgeGuardPassShare": 0.4385,
+          "oneWinCarryPassShare": 0.3921,
+          "rawMiss": 3,
+          "edgeGuardMiss": 1
+        }
+      }
+    },
+    "v2_a_rir": {
+      "sha256": "af4d12d68e656e41ffbcc812e81d35cbe16edbd149f7b7fd39e99736df326e89",
+      "sizeBytes": 2402593,
+      "cpuSpeedXRT": 2263.0,
+      "speechDriftMAE": 0.0634,
+      "singingDriftMAE": 0.0907,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9247,
+              "recall": 0.8367,
+              "f1": 0.8785
+            },
+            "windows": {
+              "total": 332,
+              "missed": 4,
+              "falseAlarms": 64,
+              "passed": 147,
+              "passShare": 0.4428
+            },
+            "missedMusicSecondsPerHourOfMusic": 37.57
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.9247,
+              "recall": 0.8367,
+              "f1": 0.8785
+            },
+            "windows": {
+              "total": 332,
+              "missed": 6,
+              "falseAlarms": 60,
+              "passed": 153,
+              "passShare": 0.4608
+            },
+            "missedMusicSecondsPerHourOfMusic": 49.73
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.95,
+              "recall": 0.8129,
+              "f1": 0.8761
+            },
+            "windows": {
+              "total": 332,
+              "missed": 6,
+              "falseAlarms": 40,
+              "passed": 173,
+              "passShare": 0.5211
+            },
+            "missedMusicSecondsPerHourOfMusic": 49.73
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.9597,
+              "recall": 0.8006,
+              "f1": 0.873
+            },
+            "windows": {
+              "total": 332,
+              "missed": 6,
+              "falseAlarms": 38,
+              "passed": 175,
+              "passShare": 0.5271
+            },
+            "missedMusicSecondsPerHourOfMusic": 49.73
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9597,
+              "recall": 0.8006,
+              "f1": 0.873
+            },
+            "windows": {
+              "total": 332,
+              "missed": 6,
+              "falseAlarms": 38,
+              "passed": 175,
+              "passShare": 0.5271
+            },
+            "missedMusicSecondsPerHourOfMusic": 49.73
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.8179,
+              "recall": 0.7982,
+              "f1": 0.808
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 74,
+              "passed": 114,
+              "passShare": 0.3363
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.8179,
+              "recall": 0.7982,
+              "f1": 0.808
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 71,
+              "passed": 117,
+              "passShare": 0.3451
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.837,
+              "recall": 0.7634,
+              "f1": 0.7985
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 56,
+              "passed": 132,
+              "passShare": 0.3894
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8477,
+              "recall": 0.7429,
+              "f1": 0.7918
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 54,
+              "passed": 134,
+              "passShare": 0.3953
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8477,
+              "recall": 0.7429,
+              "f1": 0.7918
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 52,
+              "passed": 136,
+              "passShare": 0.4012
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.4504,
+              "recall": 0.9605,
+              "f1": 0.6132
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 36,
+              "passed": 21,
+              "passShare": 0.2838
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.4504,
+              "recall": 0.9605,
+              "f1": 0.6132
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 33,
+              "passed": 24,
+              "passShare": 0.3243
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.4769,
+              "recall": 0.9521,
+              "f1": 0.6355
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 33,
+              "passed": 24,
+              "passShare": 0.3243
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.4922,
+              "recall": 0.9456,
+              "f1": 0.6474
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 30,
+              "passed": 27,
+              "passShare": 0.3649
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.4922,
+              "recall": 0.9456,
+              "f1": 0.6474
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 30,
+              "passed": 27,
+              "passShare": 0.3649
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7511,
+              "recall": 0.8132,
+              "f1": 0.7809
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 110,
+              "passed": 135,
+              "passShare": 0.3269
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7511,
+              "recall": 0.8132,
+              "f1": 0.7809
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 104,
+              "passed": 141,
+              "passShare": 0.3414
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7714,
+              "recall": 0.7809,
+              "f1": 0.7761
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 89,
+              "passed": 156,
+              "passShare": 0.3777
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7828,
+              "recall": 0.7616,
+              "f1": 0.7721
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 84,
+              "passed": 161,
+              "passShare": 0.3898
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7828,
+              "recall": 0.7616,
+              "f1": 0.7721
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 82,
+              "passed": 163,
+              "passShare": 0.3947
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.2931,
+              "recall": 0.6869,
+              "f1": 0.4109
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.2931,
+              "recall": 0.6869,
+              "f1": 0.4109
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.3402,
+              "recall": 0.6322,
+              "f1": 0.4423
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.3746,
+              "recall": 0.6156,
+              "f1": 0.4658
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 10,
+              "passed": 30,
+              "passShare": 0.6818
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.3746,
+              "recall": 0.6156,
+              "f1": 0.4658
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 10,
+              "passed": 30,
+              "passShare": 0.6818
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7412,
+              "recall": 0.812,
+              "f1": 0.775
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 121,
+              "passed": 164,
+              "passShare": 0.3589
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7412,
+              "recall": 0.812,
+              "f1": 0.775
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 115,
+              "passed": 170,
+              "passShare": 0.372
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7635,
+              "recall": 0.7794,
+              "f1": 0.7713
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 100,
+              "passed": 185,
+              "passShare": 0.4048
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7759,
+              "recall": 0.7602,
+              "f1": 0.768
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 94,
+              "passed": 191,
+              "passShare": 0.4179
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7759,
+              "recall": 0.7602,
+              "f1": 0.768
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 92,
+              "passed": 193,
+              "passShare": 0.4223
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9632,
+              "recall": 0.8388,
+              "f1": 0.8967
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 6,
+              "passed": 33,
+              "passShare": 0.4853
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9804,
+              "recall": 0.7909,
+              "f1": 0.8755
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 3,
+              "passed": 36,
+              "passShare": 0.5294
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 57,
+              "passed": 35,
+              "passShare": 0.3804
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 49,
+              "passed": 43,
+              "passShare": 0.4674
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 28,
+              "passed": 44,
+              "passShare": 0.6111
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 16,
+              "passed": 56,
+              "passShare": 0.7778
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.982,
+              "recall": 0.8109,
+              "f1": 0.8883
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 5,
+              "passed": 29,
+              "passShare": 0.179
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9851,
+              "recall": 0.7598,
+              "f1": 0.8579
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 3,
+              "passed": 31,
+              "passShare": 0.1914
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7592,
+              "recall": 0.8219,
+              "f1": 0.7893
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 20,
+              "passed": 14,
+              "passShare": 0.1892
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7825,
+              "recall": 0.7687,
+              "f1": 0.7755
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 14,
+              "passed": 20,
+              "passShare": 0.2703
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.2931,
+              "recall": 0.6869,
+              "f1": 0.4109
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.3746,
+              "recall": 0.6156,
+              "f1": 0.4658
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 10,
+              "passed": 30,
+              "passShare": 0.6818
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.7816,
+            "p": 0.7294,
+            "r": 0.8418,
+            "miss": 0,
+            "fa": 125,
+            "passShare": 0.2906
+          },
+          "m30": {
+            "f1": 0.7816,
+            "p": 0.7294,
+            "r": 0.8418,
+            "miss": 0,
+            "fa": 122,
+            "passShare": 0.2978
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.7819,
+            "p": 0.7407,
+            "r": 0.828,
+            "miss": 0,
+            "fa": 120,
+            "passShare": 0.3027
+          },
+          "m30": {
+            "f1": 0.7819,
+            "p": 0.7407,
+            "r": 0.828,
+            "miss": 0,
+            "fa": 115,
+            "passShare": 0.3148
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.7809,
+            "p": 0.7511,
+            "r": 0.8132,
+            "miss": 0,
+            "fa": 110,
+            "passShare": 0.3269
+          },
+          "m30": {
+            "f1": 0.7809,
+            "p": 0.7511,
+            "r": 0.8132,
+            "miss": 0,
+            "fa": 104,
+            "passShare": 0.3414
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.7788,
+            "p": 0.7609,
+            "r": 0.7975,
+            "miss": 0,
+            "fa": 99,
+            "passShare": 0.3535
+          },
+          "m30": {
+            "f1": 0.7788,
+            "p": 0.7609,
+            "r": 0.7975,
+            "miss": 0,
+            "fa": 93,
+            "passShare": 0.368
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.7761,
+            "p": 0.7714,
+            "r": 0.7809,
+            "miss": 0,
+            "fa": 91,
+            "passShare": 0.3729
+          },
+          "m30": {
+            "f1": 0.7761,
+            "p": 0.7714,
+            "r": 0.7809,
+            "miss": 0,
+            "fa": 89,
+            "passShare": 0.3777
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.7721,
+            "p": 0.7828,
+            "r": 0.7616,
+            "miss": 0,
+            "fa": 84,
+            "passShare": 0.3898
+          },
+          "m30": {
+            "f1": 0.7721,
+            "p": 0.7828,
+            "r": 0.7616,
+            "miss": 0,
+            "fa": 82,
+            "passShare": 0.3947
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.7671,
+            "p": 0.7964,
+            "r": 0.7398,
+            "miss": 0,
+            "fa": 80,
+            "passShare": 0.3995
+          },
+          "m30": {
+            "f1": 0.7671,
+            "p": 0.7964,
+            "r": 0.7398,
+            "miss": 0,
+            "fa": 74,
+            "passShare": 0.414
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.7592,
+            "p": 0.8107,
+            "r": 0.7139,
+            "miss": 1,
+            "fa": 70,
+            "passShare": 0.4262
+          },
+          "m30": {
+            "f1": 0.7592,
+            "p": 0.8107,
+            "r": 0.7139,
+            "miss": 1,
+            "fa": 69,
+            "passShare": 0.4286
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.3875,
+          "edgeGuardPassShare": 0.3619,
+          "oneWinCarryPassShare": 0.3109,
+          "rawMiss": 1,
+          "edgeGuardMiss": 0
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.4548,
+          "edgeGuardPassShare": 0.4269,
+          "oneWinCarryPassShare": 0.3852,
+          "rawMiss": 1,
+          "edgeGuardMiss": 0
+        }
+      }
+    },
+    "v2_d_bal": {
+      "sha256": "668679956c9246028c1101bf39d275a548e2064d52fa959a32ee024718ea30c1",
+      "sizeBytes": 2402593,
+      "cpuSpeedXRT": 2271.0,
+      "speechDriftMAE": 0.0525,
+      "singingDriftMAE": 0.0776,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9283,
+              "recall": 0.796,
+              "f1": 0.8571
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 44,
+              "passed": 168,
+              "passShare": 0.506
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.9283,
+              "recall": 0.796,
+              "f1": 0.8571
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 43,
+              "passed": 169,
+              "passShare": 0.509
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.959,
+              "recall": 0.7614,
+              "f1": 0.8489
+            },
+            "windows": {
+              "total": 332,
+              "missed": 7,
+              "falseAlarms": 31,
+              "passed": 183,
+              "passShare": 0.5512
+            },
+            "missedMusicSecondsPerHourOfMusic": 78.32
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.9716,
+              "recall": 0.7423,
+              "f1": 0.8416
+            },
+            "windows": {
+              "total": 332,
+              "missed": 7,
+              "falseAlarms": 27,
+              "passed": 187,
+              "passShare": 0.5633
+            },
+            "missedMusicSecondsPerHourOfMusic": 78.32
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9716,
+              "recall": 0.7423,
+              "f1": 0.8416
+            },
+            "windows": {
+              "total": 332,
+              "missed": 7,
+              "falseAlarms": 27,
+              "passed": 187,
+              "passShare": 0.5633
+            },
+            "missedMusicSecondsPerHourOfMusic": 78.32
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.8181,
+              "recall": 0.7529,
+              "f1": 0.7841
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 62,
+              "passed": 126,
+              "passShare": 0.3717
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.8181,
+              "recall": 0.7529,
+              "f1": 0.7841
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 58,
+              "passed": 130,
+              "passShare": 0.3835
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.8419,
+              "recall": 0.7068,
+              "f1": 0.7685
+            },
+            "windows": {
+              "total": 339,
+              "missed": 1,
+              "falseAlarms": 43,
+              "passed": 146,
+              "passShare": 0.4307
+            },
+            "missedMusicSecondsPerHourOfMusic": 26.54
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8571,
+              "recall": 0.6773,
+              "f1": 0.7566
+            },
+            "windows": {
+              "total": 339,
+              "missed": 3,
+              "falseAlarms": 40,
+              "passed": 151,
+              "passShare": 0.4454
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8571,
+              "recall": 0.6773,
+              "f1": 0.7566
+            },
+            "windows": {
+              "total": 339,
+              "missed": 3,
+              "falseAlarms": 38,
+              "passed": 153,
+              "passShare": 0.4513
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.0
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.5017,
+              "recall": 0.9559,
+              "f1": 0.6581
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 31,
+              "passed": 26,
+              "passShare": 0.3514
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.5017,
+              "recall": 0.9559,
+              "f1": 0.6581
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 30,
+              "passed": 27,
+              "passShare": 0.3649
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.5399,
+              "recall": 0.9402,
+              "f1": 0.6859
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 24,
+              "passed": 33,
+              "passShare": 0.4459
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.5631,
+              "recall": 0.9288,
+              "f1": 0.7011
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 22,
+              "passed": 35,
+              "passShare": 0.473
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.5631,
+              "recall": 0.9288,
+              "f1": 0.7011
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 22,
+              "passed": 35,
+              "passShare": 0.473
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7631,
+              "recall": 0.7716,
+              "f1": 0.7673
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 93,
+              "passed": 152,
+              "passShare": 0.368
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7631,
+              "recall": 0.7716,
+              "f1": 0.7673
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 88,
+              "passed": 157,
+              "passShare": 0.3801
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7893,
+              "recall": 0.7283,
+              "f1": 0.7576
+            },
+            "windows": {
+              "total": 413,
+              "missed": 1,
+              "falseAlarms": 67,
+              "passed": 179,
+              "passShare": 0.4334
+            },
+            "missedMusicSecondsPerHourOfMusic": 24.1
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8056,
+              "recall": 0.7005,
+              "f1": 0.7494
+            },
+            "windows": {
+              "total": 413,
+              "missed": 3,
+              "falseAlarms": 62,
+              "passed": 186,
+              "passShare": 0.4504
+            },
+            "missedMusicSecondsPerHourOfMusic": 62.65
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8056,
+              "recall": 0.7005,
+              "f1": 0.7494
+            },
+            "windows": {
+              "total": 413,
+              "missed": 3,
+              "falseAlarms": 60,
+              "passed": 188,
+              "passShare": 0.4552
+            },
+            "missedMusicSecondsPerHourOfMusic": 62.65
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.2556,
+              "recall": 0.6471,
+              "f1": 0.3664
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.2556,
+              "recall": 0.6471,
+              "f1": 0.3664
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.3093,
+              "recall": 0.6156,
+              "f1": 0.4118
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.3471,
+              "recall": 0.5896,
+              "f1": 0.437
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.3471,
+              "recall": 0.5896,
+              "f1": 0.437
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7505,
+              "recall": 0.7704,
+              "f1": 0.7603
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 103,
+              "passed": 183,
+              "passShare": 0.4004
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7505,
+              "recall": 0.7704,
+              "f1": 0.7603
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 98,
+              "passed": 188,
+              "passShare": 0.4114
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.779,
+              "recall": 0.7272,
+              "f1": 0.7522
+            },
+            "windows": {
+              "total": 457,
+              "missed": 2,
+              "falseAlarms": 77,
+              "passed": 210,
+              "passShare": 0.4595
+            },
+            "missedMusicSecondsPerHourOfMusic": 33.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7966,
+              "recall": 0.6994,
+              "f1": 0.7448
+            },
+            "windows": {
+              "total": 457,
+              "missed": 4,
+              "falseAlarms": 72,
+              "passed": 217,
+              "passShare": 0.4748
+            },
+            "missedMusicSecondsPerHourOfMusic": 71.84
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7966,
+              "recall": 0.6994,
+              "f1": 0.7448
+            },
+            "windows": {
+              "total": 457,
+              "missed": 4,
+              "falseAlarms": 70,
+              "passed": 219,
+              "passShare": 0.4792
+            },
+            "missedMusicSecondsPerHourOfMusic": 71.84
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9721,
+              "recall": 0.8187,
+              "f1": 0.8888
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 4,
+              "passed": 35,
+              "passShare": 0.5147
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9903,
+              "recall": 0.7447,
+              "f1": 0.8501
+            },
+            "windows": {
+              "total": 68,
+              "missed": 1,
+              "falseAlarms": 2,
+              "passed": 38,
+              "passShare": 0.5588
+            },
+            "missedMusicSecondsPerHourOfMusic": 146.47
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 54,
+              "passed": 38,
+              "passShare": 0.413
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 42,
+              "passed": 50,
+              "passShare": 0.5435
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 20,
+              "passed": 52,
+              "passShare": 0.7222
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 7,
+              "passed": 65,
+              "passShare": 0.9028
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9863,
+              "recall": 0.7682,
+              "f1": 0.8637
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 3,
+              "passed": 31,
+              "passShare": 0.1914
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9914,
+              "recall": 0.6989,
+              "f1": 0.8198
+            },
+            "windows": {
+              "total": 162,
+              "missed": 1,
+              "falseAlarms": 2,
+              "passed": 33,
+              "passShare": 0.2037
+            },
+            "missedMusicSecondsPerHourOfMusic": 30.44
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7853,
+              "recall": 0.7848,
+              "f1": 0.785
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 16,
+              "passed": 18,
+              "passShare": 0.2432
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.809,
+              "recall": 0.7067,
+              "f1": 0.7544
+            },
+            "windows": {
+              "total": 74,
+              "missed": 2,
+              "falseAlarms": 9,
+              "passed": 27,
+              "passShare": 0.3649
+            },
+            "missedMusicSecondsPerHourOfMusic": 184.9
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.2556,
+              "recall": 0.6471,
+              "f1": 0.3664
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.3471,
+              "recall": 0.5896,
+              "f1": 0.437
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.7738,
+            "p": 0.7406,
+            "r": 0.8102,
+            "miss": 0,
+            "fa": 109,
+            "passShare": 0.3293
+          },
+          "m30": {
+            "f1": 0.7738,
+            "p": 0.7406,
+            "r": 0.8102,
+            "miss": 0,
+            "fa": 106,
+            "passShare": 0.3366
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.7711,
+            "p": 0.7519,
+            "r": 0.7912,
+            "miss": 0,
+            "fa": 102,
+            "passShare": 0.3462
+          },
+          "m30": {
+            "f1": 0.7711,
+            "p": 0.7519,
+            "r": 0.7912,
+            "miss": 0,
+            "fa": 95,
+            "passShare": 0.3632
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.7673,
+            "p": 0.7631,
+            "r": 0.7716,
+            "miss": 0,
+            "fa": 93,
+            "passShare": 0.368
+          },
+          "m30": {
+            "f1": 0.7673,
+            "p": 0.7631,
+            "r": 0.7716,
+            "miss": 0,
+            "fa": 88,
+            "passShare": 0.3801
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.7629,
+            "p": 0.775,
+            "r": 0.7511,
+            "miss": 1,
+            "fa": 78,
+            "passShare": 0.4068
+          },
+          "m30": {
+            "f1": 0.7629,
+            "p": 0.775,
+            "r": 0.7511,
+            "miss": 1,
+            "fa": 71,
+            "passShare": 0.4237
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.7576,
+            "p": 0.7893,
+            "r": 0.7283,
+            "miss": 1,
+            "fa": 67,
+            "passShare": 0.4334
+          },
+          "m30": {
+            "f1": 0.7576,
+            "p": 0.7893,
+            "r": 0.7283,
+            "miss": 1,
+            "fa": 67,
+            "passShare": 0.4334
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.7494,
+            "p": 0.8056,
+            "r": 0.7005,
+            "miss": 3,
+            "fa": 62,
+            "passShare": 0.4504
+          },
+          "m30": {
+            "f1": 0.7494,
+            "p": 0.8056,
+            "r": 0.7005,
+            "miss": 3,
+            "fa": 60,
+            "passShare": 0.4552
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.7384,
+            "p": 0.8218,
+            "r": 0.6704,
+            "miss": 3,
+            "fa": 57,
+            "passShare": 0.4625
+          },
+          "m30": {
+            "f1": 0.7384,
+            "p": 0.8218,
+            "r": 0.6704,
+            "miss": 3,
+            "fa": 54,
+            "passShare": 0.4697
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.7216,
+            "p": 0.8375,
+            "r": 0.6339,
+            "miss": 3,
+            "fa": 53,
+            "passShare": 0.4722
+          },
+          "m30": {
+            "f1": 0.7216,
+            "p": 0.8375,
+            "r": 0.6339,
+            "miss": 3,
+            "fa": 51,
+            "passShare": 0.477
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.42,
+          "edgeGuardPassShare": 0.3944,
+          "oneWinCarryPassShare": 0.348,
+          "rawMiss": 3,
+          "edgeGuardMiss": 1
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.4942,
+          "edgeGuardPassShare": 0.478,
+          "oneWinCarryPassShare": 0.4408,
+          "rawMiss": 5,
+          "edgeGuardMiss": 3
+        }
+      }
+    },
+    "v2_f_rec": {
+      "sha256": "0797a780139a08d040d79c6354e45d3d2de25a531b86753b84b49a56fc67fef3",
+      "sizeBytes": 2402593,
+      "cpuSpeedXRT": 2267.4,
+      "speechDriftMAE": 0.0538,
+      "singingDriftMAE": 0.0796,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7789,
+              "recall": 0.8549,
+              "f1": 0.8151
+            },
+            "windows": {
+              "total": 332,
+              "missed": 3,
+              "falseAlarms": 85,
+              "passed": 125,
+              "passShare": 0.3765
+            },
+            "missedMusicSecondsPerHourOfMusic": 60.7
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7789,
+              "recall": 0.8549,
+              "f1": 0.8151
+            },
+            "windows": {
+              "total": 332,
+              "missed": 3,
+              "falseAlarms": 83,
+              "passed": 127,
+              "passShare": 0.3825
+            },
+            "missedMusicSecondsPerHourOfMusic": 60.7
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.8421,
+              "recall": 0.8165,
+              "f1": 0.8291
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 62,
+              "passed": 150,
+              "passShare": 0.4518
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8799,
+              "recall": 0.7949,
+              "f1": 0.8352
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 55,
+              "passed": 157,
+              "passShare": 0.4729
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8799,
+              "recall": 0.7949,
+              "f1": 0.8352
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 50,
+              "passed": 162,
+              "passShare": 0.488
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7334,
+              "recall": 0.8145,
+              "f1": 0.7718
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 104,
+              "passed": 84,
+              "passShare": 0.2478
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7334,
+              "recall": 0.8145,
+              "f1": 0.7718
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 101,
+              "passed": 87,
+              "passShare": 0.2566
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.77,
+              "recall": 0.7659,
+              "f1": 0.7679
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 77,
+              "passed": 111,
+              "passShare": 0.3274
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7915,
+              "recall": 0.7358,
+              "f1": 0.7627
+            },
+            "windows": {
+              "total": 339,
+              "missed": 1,
+              "falseAlarms": 66,
+              "passed": 123,
+              "passShare": 0.3628
+            },
+            "missedMusicSecondsPerHourOfMusic": 26.54
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7915,
+              "recall": 0.7358,
+              "f1": 0.7627
+            },
+            "windows": {
+              "total": 339,
+              "missed": 1,
+              "falseAlarms": 63,
+              "passed": 126,
+              "passShare": 0.3717
+            },
+            "missedMusicSecondsPerHourOfMusic": 26.54
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.3827,
+              "recall": 0.97,
+              "f1": 0.5489
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 41,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.3827,
+              "recall": 0.97,
+              "f1": 0.5489
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 41,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.4221,
+              "recall": 0.9548,
+              "f1": 0.5854
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 36,
+              "passed": 21,
+              "passShare": 0.2838
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.4517,
+              "recall": 0.944,
+              "f1": 0.6111
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 34,
+              "passed": 23,
+              "passShare": 0.3108
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.4517,
+              "recall": 0.944,
+              "f1": 0.6111
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 34,
+              "passed": 23,
+              "passShare": 0.3108
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.6673,
+              "recall": 0.8289,
+              "f1": 0.7393
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 145,
+              "passed": 100,
+              "passShare": 0.2421
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.6673,
+              "recall": 0.8289,
+              "f1": 0.7393
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 142,
+              "passed": 103,
+              "passShare": 0.2494
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7046,
+              "recall": 0.7833,
+              "f1": 0.7419
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 113,
+              "passed": 132,
+              "passShare": 0.3196
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7283,
+              "recall": 0.7551,
+              "f1": 0.7414
+            },
+            "windows": {
+              "total": 413,
+              "missed": 1,
+              "falseAlarms": 100,
+              "passed": 146,
+              "passShare": 0.3535
+            },
+            "missedMusicSecondsPerHourOfMusic": 24.1
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7283,
+              "recall": 0.7551,
+              "f1": 0.7414
+            },
+            "windows": {
+              "total": 413,
+              "missed": 1,
+              "falseAlarms": 97,
+              "passed": 149,
+              "passShare": 0.3608
+            },
+            "missedMusicSecondsPerHourOfMusic": 24.1
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1573,
+              "recall": 0.6875,
+              "f1": 0.256
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.1573,
+              "recall": 0.6875,
+              "f1": 0.256
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.1693,
+              "recall": 0.6278,
+              "f1": 0.2667
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.1847,
+              "recall": 0.6084,
+              "f1": 0.2834
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1847,
+              "recall": 0.6084,
+              "f1": 0.2834
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.6496,
+              "recall": 0.8274,
+              "f1": 0.7278
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 156,
+              "passed": 129,
+              "passShare": 0.2823
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.6496,
+              "recall": 0.8274,
+              "f1": 0.7278
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 153,
+              "passed": 132,
+              "passShare": 0.2888
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.6871,
+              "recall": 0.7818,
+              "f1": 0.7314
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 123,
+              "passed": 163,
+              "passShare": 0.3567
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7112,
+              "recall": 0.7536,
+              "f1": 0.7318
+            },
+            "windows": {
+              "total": 457,
+              "missed": 2,
+              "falseAlarms": 110,
+              "passed": 177,
+              "passShare": 0.3873
+            },
+            "missedMusicSecondsPerHourOfMusic": 33.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7112,
+              "recall": 0.7536,
+              "f1": 0.7318
+            },
+            "windows": {
+              "total": 457,
+              "missed": 2,
+              "falseAlarms": 107,
+              "passed": 180,
+              "passShare": 0.3939
+            },
+            "missedMusicSecondsPerHourOfMusic": 33.67
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9596,
+              "recall": 0.9024,
+              "f1": 0.9301
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 9,
+              "passed": 30,
+              "passShare": 0.4412
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9752,
+              "recall": 0.8266,
+              "f1": 0.8948
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 3,
+              "passed": 36,
+              "passShare": 0.5294
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 67,
+              "passed": 25,
+              "passShare": 0.2717
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 52,
+              "passed": 40,
+              "passShare": 0.4348
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 45,
+              "passed": 27,
+              "passShare": 0.375
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 25,
+              "passed": 47,
+              "passShare": 0.6528
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9834,
+              "recall": 0.8117,
+              "f1": 0.8894
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 7,
+              "passed": 27,
+              "passShare": 0.1667
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9893,
+              "recall": 0.7416,
+              "f1": 0.8477
+            },
+            "windows": {
+              "total": 162,
+              "missed": 1,
+              "falseAlarms": 2,
+              "passed": 33,
+              "passShare": 0.2037
+            },
+            "missedMusicSecondsPerHourOfMusic": 30.44
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.755,
+              "recall": 0.8938,
+              "f1": 0.8185
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 26,
+              "passed": 8,
+              "passShare": 0.1081
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7898,
+              "recall": 0.8062,
+              "f1": 0.7979
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 18,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1573,
+              "recall": 0.6875,
+              "f1": 0.256
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1847,
+              "recall": 0.6084,
+              "f1": 0.2834
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.7272,
+            "p": 0.6262,
+            "r": 0.867,
+            "miss": 0,
+            "fa": 172,
+            "passShare": 0.1768
+          },
+          "m30": {
+            "f1": 0.7272,
+            "p": 0.6262,
+            "r": 0.867,
+            "miss": 0,
+            "fa": 169,
+            "passShare": 0.184
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.7348,
+            "p": 0.6483,
+            "r": 0.8481,
+            "miss": 0,
+            "fa": 160,
+            "passShare": 0.2058
+          },
+          "m30": {
+            "f1": 0.7348,
+            "p": 0.6483,
+            "r": 0.8481,
+            "miss": 0,
+            "fa": 159,
+            "passShare": 0.2082
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.7393,
+            "p": 0.6673,
+            "r": 0.8289,
+            "miss": 0,
+            "fa": 145,
+            "passShare": 0.2421
+          },
+          "m30": {
+            "f1": 0.7393,
+            "p": 0.6673,
+            "r": 0.8289,
+            "miss": 0,
+            "fa": 142,
+            "passShare": 0.2494
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.7411,
+            "p": 0.685,
+            "r": 0.8073,
+            "miss": 0,
+            "fa": 136,
+            "passShare": 0.2639
+          },
+          "m30": {
+            "f1": 0.7411,
+            "p": 0.685,
+            "r": 0.8073,
+            "miss": 0,
+            "fa": 130,
+            "passShare": 0.2785
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.7419,
+            "p": 0.7046,
+            "r": 0.7833,
+            "miss": 0,
+            "fa": 118,
+            "passShare": 0.3075
+          },
+          "m30": {
+            "f1": 0.7419,
+            "p": 0.7046,
+            "r": 0.7833,
+            "miss": 0,
+            "fa": 113,
+            "passShare": 0.3196
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.7414,
+            "p": 0.7283,
+            "r": 0.7551,
+            "miss": 1,
+            "fa": 100,
+            "passShare": 0.3535
+          },
+          "m30": {
+            "f1": 0.7414,
+            "p": 0.7283,
+            "r": 0.7551,
+            "miss": 1,
+            "fa": 97,
+            "passShare": 0.3608
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.7381,
+            "p": 0.7524,
+            "r": 0.7243,
+            "miss": 1,
+            "fa": 89,
+            "passShare": 0.3801
+          },
+          "m30": {
+            "f1": 0.7381,
+            "p": 0.7524,
+            "r": 0.7243,
+            "miss": 1,
+            "fa": 87,
+            "passShare": 0.385
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.7301,
+            "p": 0.7755,
+            "r": 0.6898,
+            "miss": 2,
+            "fa": 81,
+            "passShare": 0.4019
+          },
+          "m30": {
+            "f1": 0.7301,
+            "p": 0.7755,
+            "r": 0.6898,
+            "miss": 2,
+            "fa": 75,
+            "passShare": 0.4165
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.3109,
+          "edgeGuardPassShare": 0.2784,
+          "oneWinCarryPassShare": 0.2297,
+          "rawMiss": 1,
+          "edgeGuardMiss": 0
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.4107,
+          "edgeGuardPassShare": 0.3875,
+          "oneWinCarryPassShare": 0.3457,
+          "rawMiss": 4,
+          "edgeGuardMiss": 3
+        }
+      }
+    },
+    "v2_g_rec": {
+      "sha256": "f38cf875fa17e2c69d6df58384771a2bb2066e3d20daf90f6be1e12592cb12c8",
+      "sizeBytes": 2402593,
+      "cpuSpeedXRT": 2260.1,
+      "speechDriftMAE": 0.0551,
+      "singingDriftMAE": 0.0816,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7327,
+              "recall": 0.8755,
+              "f1": 0.7978
+            },
+            "windows": {
+              "total": 332,
+              "missed": 2,
+              "falseAlarms": 92,
+              "passed": 117,
+              "passShare": 0.3524
+            },
+            "missedMusicSecondsPerHourOfMusic": 28.59
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7327,
+              "recall": 0.8755,
+              "f1": 0.7978
+            },
+            "windows": {
+              "total": 332,
+              "missed": 2,
+              "falseAlarms": 91,
+              "passed": 118,
+              "passShare": 0.3554
+            },
+            "missedMusicSecondsPerHourOfMusic": 28.59
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.8009,
+              "recall": 0.841,
+              "f1": 0.8205
+            },
+            "windows": {
+              "total": 332,
+              "missed": 3,
+              "falseAlarms": 78,
+              "passed": 132,
+              "passShare": 0.3976
+            },
+            "missedMusicSecondsPerHourOfMusic": 60.7
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8427,
+              "recall": 0.8189,
+              "f1": 0.8306
+            },
+            "windows": {
+              "total": 332,
+              "missed": 4,
+              "falseAlarms": 70,
+              "passed": 141,
+              "passShare": 0.4247
+            },
+            "missedMusicSecondsPerHourOfMusic": 65.19
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8427,
+              "recall": 0.8189,
+              "f1": 0.8306
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 69,
+              "passed": 143,
+              "passShare": 0.4307
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7034,
+              "recall": 0.8415,
+              "f1": 0.7663
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 124,
+              "passed": 64,
+              "passShare": 0.1888
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7034,
+              "recall": 0.8415,
+              "f1": 0.7663
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 121,
+              "passed": 67,
+              "passShare": 0.1976
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7447,
+              "recall": 0.7981,
+              "f1": 0.7704
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 100,
+              "passed": 88,
+              "passShare": 0.2596
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7669,
+              "recall": 0.7714,
+              "f1": 0.7692
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 86,
+              "passed": 102,
+              "passShare": 0.3009
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7669,
+              "recall": 0.7714,
+              "f1": 0.7692
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 83,
+              "passed": 105,
+              "passShare": 0.3097
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.3529,
+              "recall": 0.9735,
+              "f1": 0.518
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 41,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.3529,
+              "recall": 0.9735,
+              "f1": 0.518
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 41,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.3876,
+              "recall": 0.9604,
+              "f1": 0.5523
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 36,
+              "passed": 21,
+              "passShare": 0.2838
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.4133,
+              "recall": 0.9512,
+              "f1": 0.5763
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 36,
+              "passed": 21,
+              "passShare": 0.2838
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.4133,
+              "recall": 0.9512,
+              "f1": 0.5763
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 36,
+              "passed": 21,
+              "passShare": 0.2838
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.6368,
+              "recall": 0.8537,
+              "f1": 0.7295
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 165,
+              "passed": 80,
+              "passShare": 0.1937
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.6368,
+              "recall": 0.8537,
+              "f1": 0.7295
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 162,
+              "passed": 83,
+              "passShare": 0.201
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.6766,
+              "recall": 0.8131,
+              "f1": 0.7386
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 136,
+              "passed": 109,
+              "passShare": 0.2639
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7002,
+              "recall": 0.788,
+              "f1": 0.7415
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 122,
+              "passed": 123,
+              "passShare": 0.2978
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7002,
+              "recall": 0.788,
+              "f1": 0.7415
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 119,
+              "passed": 126,
+              "passShare": 0.3051
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1432,
+              "recall": 0.7312,
+              "f1": 0.2395
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 13,
+              "passed": 27,
+              "passShare": 0.6136
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.1432,
+              "recall": 0.7312,
+              "f1": 0.2395
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 13,
+              "passed": 27,
+              "passShare": 0.6136
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.1456,
+              "recall": 0.6433,
+              "f1": 0.2375
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.156,
+              "recall": 0.6244,
+              "f1": 0.2496
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.156,
+              "recall": 0.6244,
+              "f1": 0.2496
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.6183,
+              "recall": 0.8525,
+              "f1": 0.7168
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 178,
+              "passed": 107,
+              "passShare": 0.2341
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.6183,
+              "recall": 0.8525,
+              "f1": 0.7168
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 175,
+              "passed": 110,
+              "passShare": 0.2407
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.6575,
+              "recall": 0.8114,
+              "f1": 0.7264
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 147,
+              "passed": 138,
+              "passShare": 0.302
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.6811,
+              "recall": 0.7864,
+              "f1": 0.73
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 132,
+              "passed": 154,
+              "passShare": 0.337
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.6811,
+              "recall": 0.7864,
+              "f1": 0.73
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 129,
+              "passed": 157,
+              "passShare": 0.3435
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9492,
+              "recall": 0.9245,
+              "f1": 0.9367
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 9,
+              "passed": 30,
+              "passShare": 0.4412
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9678,
+              "recall": 0.8574,
+              "f1": 0.9092
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 6,
+              "passed": 33,
+              "passShare": 0.4853
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 76,
+              "passed": 16,
+              "passShare": 0.1739
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 60,
+              "passed": 32,
+              "passShare": 0.3478
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 54,
+              "passed": 18,
+              "passShare": 0.25
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 34,
+              "passed": 38,
+              "passShare": 0.5278
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9804,
+              "recall": 0.8376,
+              "f1": 0.9034
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 7,
+              "passed": 27,
+              "passShare": 0.1667
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9862,
+              "recall": 0.7732,
+              "f1": 0.8668
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 5,
+              "passed": 29,
+              "passShare": 0.179
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7255,
+              "recall": 0.9149,
+              "f1": 0.8093
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 28,
+              "passed": 6,
+              "passShare": 0.0811
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7795,
+              "recall": 0.8441,
+              "f1": 0.8105
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 20,
+              "passed": 14,
+              "passShare": 0.1892
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1432,
+              "recall": 0.7312,
+              "f1": 0.2395
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 13,
+              "passed": 27,
+              "passShare": 0.6136
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.156,
+              "recall": 0.6244,
+              "f1": 0.2496
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.7103,
+            "p": 0.5909,
+            "r": 0.89,
+            "miss": 0,
+            "fa": 185,
+            "passShare": 0.1453
+          },
+          "m30": {
+            "f1": 0.7103,
+            "p": 0.5909,
+            "r": 0.89,
+            "miss": 0,
+            "fa": 183,
+            "passShare": 0.1501
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.721,
+            "p": 0.6145,
+            "r": 0.8721,
+            "miss": 0,
+            "fa": 180,
+            "passShare": 0.1574
+          },
+          "m30": {
+            "f1": 0.721,
+            "p": 0.6145,
+            "r": 0.8721,
+            "miss": 0,
+            "fa": 176,
+            "passShare": 0.1671
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.7295,
+            "p": 0.6368,
+            "r": 0.8537,
+            "miss": 0,
+            "fa": 165,
+            "passShare": 0.1937
+          },
+          "m30": {
+            "f1": 0.7295,
+            "p": 0.6368,
+            "r": 0.8537,
+            "miss": 0,
+            "fa": 162,
+            "passShare": 0.201
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.7346,
+            "p": 0.6562,
+            "r": 0.8344,
+            "miss": 0,
+            "fa": 159,
+            "passShare": 0.2082
+          },
+          "m30": {
+            "f1": 0.7346,
+            "p": 0.6562,
+            "r": 0.8344,
+            "miss": 0,
+            "fa": 156,
+            "passShare": 0.2155
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.7386,
+            "p": 0.6766,
+            "r": 0.8131,
+            "miss": 0,
+            "fa": 141,
+            "passShare": 0.2518
+          },
+          "m30": {
+            "f1": 0.7386,
+            "p": 0.6766,
+            "r": 0.8131,
+            "miss": 0,
+            "fa": 136,
+            "passShare": 0.2639
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.7415,
+            "p": 0.7002,
+            "r": 0.788,
+            "miss": 0,
+            "fa": 122,
+            "passShare": 0.2978
+          },
+          "m30": {
+            "f1": 0.7415,
+            "p": 0.7002,
+            "r": 0.788,
+            "miss": 0,
+            "fa": 119,
+            "passShare": 0.3051
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.7417,
+            "p": 0.7272,
+            "r": 0.7567,
+            "miss": 0,
+            "fa": 107,
+            "passShare": 0.3341
+          },
+          "m30": {
+            "f1": 0.7417,
+            "p": 0.7272,
+            "r": 0.7567,
+            "miss": 0,
+            "fa": 102,
+            "passShare": 0.3462
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.7374,
+            "p": 0.752,
+            "r": 0.7233,
+            "miss": 1,
+            "fa": 91,
+            "passShare": 0.3753
+          },
+          "m30": {
+            "f1": 0.7374,
+            "p": 0.752,
+            "r": 0.7233,
+            "miss": 1,
+            "fa": 90,
+            "passShare": 0.3777
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.2645,
+          "edgeGuardPassShare": 0.2297,
+          "oneWinCarryPassShare": 0.1903,
+          "rawMiss": 1,
+          "edgeGuardMiss": 0
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.3759,
+          "edgeGuardPassShare": 0.3527,
+          "oneWinCarryPassShare": 0.3016,
+          "rawMiss": 2,
+          "edgeGuardMiss": 1
+        }
+      }
+    },
+    "v2.0": {
+      "sha256": "d2904c335884d999c4a415327a51158201f597dea0596c8486034cc8fae2610d",
+      "sizeBytes": 2402593,
+      "cpuSpeedXRT": 2234.2,
+      "speechDriftMAE": 0.0537,
+      "singingDriftMAE": 0.0794,
+      "splits": {
+        "val": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7813,
+              "recall": 0.8558,
+              "f1": 0.8169
+            },
+            "windows": {
+              "total": 332,
+              "missed": 3,
+              "falseAlarms": 84,
+              "passed": 126,
+              "passShare": 0.3795
+            },
+            "missedMusicSecondsPerHourOfMusic": 60.7
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7813,
+              "recall": 0.8558,
+              "f1": 0.8169
+            },
+            "windows": {
+              "total": 332,
+              "missed": 3,
+              "falseAlarms": 83,
+              "passed": 127,
+              "passShare": 0.3825
+            },
+            "missedMusicSecondsPerHourOfMusic": 60.7
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.8437,
+              "recall": 0.8179,
+              "f1": 0.8306
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 63,
+              "passed": 149,
+              "passShare": 0.4488
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.8812,
+              "recall": 0.7963,
+              "f1": 0.8366
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 55,
+              "passed": 157,
+              "passShare": 0.4729
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.8812,
+              "recall": 0.7963,
+              "f1": 0.8366
+            },
+            "windows": {
+              "total": 332,
+              "missed": 5,
+              "falseAlarms": 49,
+              "passed": 163,
+              "passShare": 0.491
+            },
+            "missedMusicSecondsPerHourOfMusic": 69.67
+          }
+        },
+        "test": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7353,
+              "recall": 0.8178,
+              "f1": 0.7744
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 108,
+              "passed": 80,
+              "passShare": 0.236
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.7353,
+              "recall": 0.8178,
+              "f1": 0.7744
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 100,
+              "passed": 88,
+              "passShare": 0.2596
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7714,
+              "recall": 0.7715,
+              "f1": 0.7715
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 75,
+              "passed": 113,
+              "passShare": 0.3333
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7913,
+              "recall": 0.7421,
+              "f1": 0.7659
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 65,
+              "passed": 123,
+              "passShare": 0.3628
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7913,
+              "recall": 0.7421,
+              "f1": 0.7659
+            },
+            "windows": {
+              "total": 339,
+              "missed": 0,
+              "falseAlarms": 63,
+              "passed": 125,
+              "passShare": 0.3687
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_r3_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.3837,
+              "recall": 0.9701,
+              "f1": 0.5499
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 41,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.3837,
+              "recall": 0.9701,
+              "f1": 0.5499
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 41,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.4259,
+              "recall": 0.9558,
+              "f1": 0.5892
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 36,
+              "passed": 21,
+              "passShare": 0.2838
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.4531,
+              "recall": 0.9463,
+              "f1": 0.6128
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 34,
+              "passed": 23,
+              "passShare": 0.3108
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.4531,
+              "recall": 0.9463,
+              "f1": 0.6128
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 34,
+              "passed": 23,
+              "passShare": 0.3108
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.6693,
+              "recall": 0.8318,
+              "f1": 0.7418
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 149,
+              "passed": 96,
+              "passShare": 0.2324
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.6693,
+              "recall": 0.8318,
+              "f1": 0.7418
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 141,
+              "passed": 104,
+              "passShare": 0.2518
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.7072,
+              "recall": 0.7886,
+              "f1": 0.7457
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 111,
+              "passed": 134,
+              "passShare": 0.3245
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7288,
+              "recall": 0.761,
+              "f1": 0.7446
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 99,
+              "passed": 146,
+              "passShare": 0.3535
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7288,
+              "recall": 0.761,
+              "f1": 0.7446
+            },
+            "windows": {
+              "total": 413,
+              "missed": 0,
+              "falseAlarms": 97,
+              "passed": 148,
+              "passShare": 0.3584
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "test_r4_extra": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1539,
+              "recall": 0.6748,
+              "f1": 0.2506
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.1539,
+              "recall": 0.6748,
+              "f1": 0.2506
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.1684,
+              "recall": 0.6316,
+              "f1": 0.266
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.1837,
+              "recall": 0.6128,
+              "f1": 0.2826
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1837,
+              "recall": 0.6128,
+              "f1": 0.2826
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        },
+        "test_v2_all": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.6514,
+              "recall": 0.8303,
+              "f1": 0.73
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 160,
+              "passed": 125,
+              "passShare": 0.2735
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.50_300ms": {
+            "frames": {
+              "precision": 0.6514,
+              "recall": 0.8303,
+              "f1": 0.73
+            },
+            "windows": {
+              "total": 457,
+              "missed": 0,
+              "falseAlarms": 152,
+              "passed": 133,
+              "passShare": 0.291
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.60_300ms": {
+            "frames": {
+              "precision": 0.6893,
+              "recall": 0.787,
+              "f1": 0.7349
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 121,
+              "passed": 165,
+              "passShare": 0.3611
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          },
+          "0.65_250ms": {
+            "frames": {
+              "precision": 0.7116,
+              "recall": 0.7595,
+              "f1": 0.7348
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 109,
+              "passed": 177,
+              "passShare": 0.3873
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7116,
+              "recall": 0.7595,
+              "f1": 0.7348
+            },
+            "windows": {
+              "total": 457,
+              "missed": 1,
+              "falseAlarms": 107,
+              "passed": 179,
+              "passShare": 0.3917
+            },
+            "missedMusicSecondsPerHourOfMusic": 9.82
+          }
+        },
+        "human_anchor": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9574,
+              "recall": 0.8998,
+              "f1": 0.9277
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 9,
+              "passed": 30,
+              "passShare": 0.4412
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9733,
+              "recall": 0.8267,
+              "f1": 0.894
+            },
+            "windows": {
+              "total": 68,
+              "missed": 0,
+              "falseAlarms": 4,
+              "passed": 35,
+              "passShare": 0.5147
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        }
+      },
+      "categories": {
+        "speech_clean": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 69,
+              "passed": 23,
+              "passShare": 0.25
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 92,
+              "missed": 0,
+              "falseAlarms": 53,
+              "passed": 39,
+              "passShare": 0.4239
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "voices_quran": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 47,
+              "passed": 25,
+              "passShare": 0.3472
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 72,
+              "missed": 0,
+              "falseAlarms": 23,
+              "passed": 49,
+              "passShare": 0.6806
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "rain_ambience": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "windows": {
+              "total": 13,
+              "missed": 0,
+              "falseAlarms": 0,
+              "passed": 13,
+              "passShare": 1.0
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "quiet_bg_music": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.9827,
+              "recall": 0.8163,
+              "f1": 0.8918
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 7,
+              "passed": 27,
+              "passShare": 0.1667
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.9882,
+              "recall": 0.7491,
+              "f1": 0.8522
+            },
+            "windows": {
+              "total": 162,
+              "missed": 0,
+              "falseAlarms": 3,
+              "passed": 31,
+              "passShare": 0.1914
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "music_heavy": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.7515,
+              "recall": 0.8907,
+              "f1": 0.8152
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 26,
+              "passed": 8,
+              "passShare": 0.1081
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.7878,
+              "recall": 0.8061,
+              "f1": 0.7969
+            },
+            "windows": {
+              "total": 74,
+              "missed": 0,
+              "falseAlarms": 18,
+              "passed": 16,
+              "passShare": 0.2162
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          }
+        },
+        "v2_hard_r4": {
+          "0.50_250ms": {
+            "frames": {
+              "precision": 0.1539,
+              "recall": 0.6748,
+              "f1": 0.2506
+            },
+            "windows": {
+              "total": 44,
+              "missed": 0,
+              "falseAlarms": 11,
+              "passed": 29,
+              "passShare": 0.6591
+            },
+            "missedMusicSecondsPerHourOfMusic": 0.0
+          },
+          "0.65_300ms": {
+            "frames": {
+              "precision": 0.1837,
+              "recall": 0.6128,
+              "f1": 0.2826
+            },
+            "windows": {
+              "total": 44,
+              "missed": 1,
+              "falseAlarms": 10,
+              "passed": 31,
+              "passShare": 0.7045
+            },
+            "missedMusicSecondsPerHourOfMusic": 973.67
+          }
+        }
+      },
+      "sweep_test_all": [
+        {
+          "threshold": 0.4,
+          "m25": {
+            "f1": 0.7303,
+            "p": 0.6301,
+            "r": 0.8683,
+            "miss": 0,
+            "fa": 168,
+            "passShare": 0.1864
+          },
+          "m30": {
+            "f1": 0.7303,
+            "p": 0.6301,
+            "r": 0.8683,
+            "miss": 0,
+            "fa": 164,
+            "passShare": 0.1961
+          }
+        },
+        {
+          "threshold": 0.45,
+          "m25": {
+            "f1": 0.7375,
+            "p": 0.6512,
+            "r": 0.8502,
+            "miss": 0,
+            "fa": 160,
+            "passShare": 0.2058
+          },
+          "m30": {
+            "f1": 0.7375,
+            "p": 0.6512,
+            "r": 0.8502,
+            "miss": 0,
+            "fa": 158,
+            "passShare": 0.2107
+          }
+        },
+        {
+          "threshold": 0.5,
+          "m25": {
+            "f1": 0.7418,
+            "p": 0.6693,
+            "r": 0.8318,
+            "miss": 0,
+            "fa": 149,
+            "passShare": 0.2324
+          },
+          "m30": {
+            "f1": 0.7418,
+            "p": 0.6693,
+            "r": 0.8318,
+            "miss": 0,
+            "fa": 141,
+            "passShare": 0.2518
+          }
+        },
+        {
+          "threshold": 0.55,
+          "m25": {
+            "f1": 0.745,
+            "p": 0.6883,
+            "r": 0.8119,
+            "miss": 0,
+            "fa": 131,
+            "passShare": 0.276
+          },
+          "m30": {
+            "f1": 0.745,
+            "p": 0.6883,
+            "r": 0.8119,
+            "miss": 0,
+            "fa": 125,
+            "passShare": 0.2906
+          }
+        },
+        {
+          "threshold": 0.6,
+          "m25": {
+            "f1": 0.7457,
+            "p": 0.7072,
+            "r": 0.7886,
+            "miss": 0,
+            "fa": 114,
+            "passShare": 0.3172
+          },
+          "m30": {
+            "f1": 0.7457,
+            "p": 0.7072,
+            "r": 0.7886,
+            "miss": 0,
+            "fa": 111,
+            "passShare": 0.3245
+          }
+        },
+        {
+          "threshold": 0.65,
+          "m25": {
+            "f1": 0.7446,
+            "p": 0.7288,
+            "r": 0.761,
+            "miss": 0,
+            "fa": 99,
+            "passShare": 0.3535
+          },
+          "m30": {
+            "f1": 0.7446,
+            "p": 0.7288,
+            "r": 0.761,
+            "miss": 0,
+            "fa": 97,
+            "passShare": 0.3584
+          }
+        },
+        {
+          "threshold": 0.7,
+          "m25": {
+            "f1": 0.7407,
+            "p": 0.7512,
+            "r": 0.7306,
+            "miss": 1,
+            "fa": 89,
+            "passShare": 0.3801
+          },
+          "m30": {
+            "f1": 0.7407,
+            "p": 0.7512,
+            "r": 0.7306,
+            "miss": 1,
+            "fa": 88,
+            "passShare": 0.3826
+          }
+        },
+        {
+          "threshold": 0.75,
+          "m25": {
+            "f1": 0.733,
+            "p": 0.7729,
+            "r": 0.697,
+            "miss": 1,
+            "fa": 81,
+            "passShare": 0.3995
+          },
+          "m30": {
+            "f1": 0.733,
+            "p": 0.7729,
+            "r": 0.697,
+            "miss": 1,
+            "fa": 77,
+            "passShare": 0.4092
+          }
+        }
+      ],
+      "guards_test_v2_all": {
+        "0.50_250ms": {
+          "windows": 431,
+          "rawPassShare": 0.3063,
+          "edgeGuardPassShare": 0.2738,
+          "oneWinCarryPassShare": 0.2251,
+          "rawMiss": 1,
+          "edgeGuardMiss": 0
+        },
+        "0.65_300ms": {
+          "windows": 431,
+          "rawPassShare": 0.413,
+          "edgeGuardPassShare": 0.3875,
+          "oneWinCarryPassShare": 0.3527,
+          "rawMiss": 2,
+          "edgeGuardMiss": 1
+        }
+      }
+    }
+  }
+}

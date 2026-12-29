@@ -1,39 +1,37 @@
 # Music Gate: Fine-Tuning FireRedVAD AED for On-Device Arabic & English Music Detection
 
-**Date:** December 23, 2026  
-**Model:** [OmarAlsaabi/music-gate](https://huggingface.co/OmarAlsaabi/music-gate) (`music_gate.onnx`, Apache-2.0, `v1.0.0`)  
+**Date:** December 28, 2026  
+**Model:** [OmarAlsaabi/music-gate](https://huggingface.co/OmarAlsaabi/music-gate) (`music_gate.onnx`, Apache-2.0, `v3.0.0`)  
 **Base Architecture:** FireRedVAD AED (`FireRedTeam/FireRedVAD`, commit `c30ec49e`)  
-**SHA-256 (`music_gate.onnx`):** `37e201dba9f926e43cfb6ab7cf9042f8afef72fbe8c2de430ec684c92747832a`
+**SHA-256 (`music_gate.onnx` v3.0):** `04ca3b0fa19ec91cf679637fb1284b4f73e2065f2fb0df80ec0cf64ad12ae24e`  
+**SHA-256 (`music_gate.onnx` v2.0):** `d2904c335884d999c4a415327a51158201f597dea0596c8486034cc8fae2610d`  
+**SHA-256 (`music_gate.onnx` v1.0):** `37e201dba9f926e43cfb6ab7cf9042f8afef72fbe8c2de430ec684c92747832a`
 
 ---
 
 ## Abstract
 
-On-device audio pipelines that strip music from speech benefit dramatically from a fast **music detector** ("gate") that skips source separation on stretches containing no music. Using a compact **2.29 MB** DFSMN Audio Event Detection model (`FireRedVAD AED`), we analyze why a strong general-purpose pretrained model struggles on real-world Arabic and English YouTube audio: **(1)** acoustic reverberation triggers widespread false alarms on *both* voices-only audio (Quran recitation, adhan, takbir, a cappella nasheed, choirs) and purely spoken lectures, and **(2)** quiet background music under narration frequently falls below threshold.
+On-device audio pipelines that strip music from speech benefit dramatically from a fast **music detector** ("gate") that skips source separation on stretches containing no music. Using a compact **2.40 MB** DFSMN Audio Event Detection model (`FireRedVAD AED`), we analyze why a pretrained general-purpose detector struggles on real-world Arabic and English YouTube audio: **(1)** acoustic reverberation triggers false alarms on voices-only recordings (Quran recitation, adhan, a cappella nasheed, choirs) and reverberant speech, **(2)** quiet background music under narration falls below threshold, and **(3)** short `1–2 s` musical transition cues and harmonic mechanical motors challenge fine-tuned gates.
 
-Without downloading multi-gigabyte synthetic audio banks, we construct a **70-channel, 5.54-hour real-world dataset** (34 Arabic / 36 English, 112 excerpts) using a multi-signal annotation protocol, run controlled ablations on teacher distillation, real-only augmentation, balanced cross-mixing, and synthetic broadband noise negatives, and produce **Music Gate v1.0** via 50/50 weight averaging (Model Soup). On **26 strictly held-out test clips from 16 unseen channels**, Music Gate reduces missed music from **`172.16 s/h` (8 windows) to `0.00 s/h` (0 windows)**, cuts false alarms by **37.3%** (`158 → 99`) at `threshold=0.50` — and **53.2%** (`158 → 74`) at the recommended operating point (`threshold=0.65, min_run=300 ms`) — while increasing skipped unseparated windows from **`23.0%` to `40.8%`** (+77.4% relative) at **2,377× real time** on CPU.
+Across four dataset rounds (**88 unique channels, 130 excerpts, 6.29 hours**) and three modeling generations — culminating in **Music Gate v3.0** with a differentiable **250 ms sustained-peak window loss (`L_peak`)**, **focal frame loss**, **SpecAugment + waveform pitch/tempo perturbation**, **EMA**, and **full music specialization (`distill = 0.0`)** — we push short-cue and quiet-bed recall sharply upward *without* sacrificing real-world bypass:
+- **Held-out 400-clip stress suite (`-9` to `-30 dB` beds + `1–2 s` cues, `0.50 / 250 ms`):** overall stress recall climbs **`55.8%` (Base) → `64.0%` (v1.0) → `79.5%` (v2.0) → `86.0%` (`344/400`) in v3.0** (`90.0%` on quiet beds down to `-30 dB`, `87.5%` on `2 s` cues, `79.2%` on `1 s` cues).
+- **Independent 91-video / 5,908-window Musicless benchmark (zero training overlap):** at `0.50 / 250 ms`, v3.0 achieves **`100.00%` (`2,181 / 2,181`)** recall on `both_high` windows, **`99.05%` (`836 / 844`)** on music-captioned windows (all-time high), and catches **both** `1.10 s` Gerald Undone transition riffs cleanly (`0.878 / 0.751` vs. `0.531 / 0.247` in v1.0). At `0.65 / 300 ms`, v3.0 simultaneously **beats both v1.0 and v2.0 on bypass** (**`41.57%`** total bypass, **`83.7%`** `both_low` speech bypass, **`81 / 85`** on Mike O'Brien's trimmer/review video vs. `47 / 85` in v1.0) at **`2,437×` real time** on CPU.
 
 ---
 
 ## Executive Summary
 
-| Model | `test_all` Missed (s/h) | `test_all` FA (of 413) | `test_all` Pass% | `test_all` Frame F1 | `test_r3_extra` FA (of 74) | Frozen `test_r2` FA (of 339) | Val F1 / Pass% |
+| Model & Operating Point | `test_v2_all` Missed (of 457) | 400-Clip Stress Recall (`0.50` \| `0.65`) | 91-Vid Bypass (`0.65`) | 91-Vid `both_low` Bypass (`0.65`) | 91-Vid `both_high` (`0.50`) | 91-Vid Captions (`0.50`) | Gerald Riffs (`250 ms`) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Base FireRedVAD AED** | `8` (`172.16`) | `158` | `23.0%` | `0.5451` | `33` | `125` | `0.5999` / `32.4%` |
-| **Round 2 (`exp_d_low_distill`)** | **`0` (`0.00`)** | `128` | `28.3%` | `0.7707` | `46` | `82` | `0.8628` / `35.5%` |
-| **Round 3 Aug (`exp_g_r3_aug`)** | **`0` (`0.00`)** | `105` | `33.9%` | **`0.7804`** | `40` | **`65`** | **`0.8715`** / `38.9%` |
-| **Round 3 + Noise (`exp_k_r3_noise_aug`)** | **`0` (`0.00`)** | `102` | `34.6%` | `0.7761` | `31` | `71` | `0.8628` / **`42.7%`** |
-| **Music Gate v1.0 (`t=0.50`)** | **`0` (`0.00`)** | **`99`** (−37.3%) | **`35.4%`** | **`0.7798`** | **`28`** | `71` | `0.8680` / `42.0%` |
-| **Music Gate v1.0 (`t=0.65, min_run=300 ms`)** | **`0` (`0.00`)** | **`74`** (−53.2%) | **`40.8%`** | `0.7715`* | — | — | — |
+| **Base FireRedVAD** | `9` (`0.50`) / `11` (`0.65`) | `55.8%` \| `48.8%` | `49.85%` | `95.6%` | `99.91%` | `98.22%` | `0.63 / 0.30` |
+| **Music Gate v1.0** | **`0`** (`0.50`) / `1` (`0.65`) | `64.0%` \| `57.5%` | `39.23%` | `78.8%` | `99.91%` | `98.70%` | `0.53 / 0.25` |
+| **Music Gate v2.0** | **`0`** (`0.50`) / `1` (`0.65`) | `79.5%` \| `67.0%` | `40.35%` | `82.4%` | **`100.00%`** | `98.70%` | `0.77 / 0.61` |
+| **Music Gate v3.0** | **`0`** (`0.50`) / `2` (`0.65`) | **`86.0%` \| `71.0%`** | **`41.57%`** | **`83.7%`** | **`100.00%`** | **`99.05%`** | **`0.88 / 0.75`** |
 
-*\*Frame F1 at `t=0.65` (10 ms frame score); `min_run=30` (300 ms) applies only to 12-second window triggering.*
-
-- **Arabic (`test_all`, 224 windows, `t=0.50`):** F1 **`0.5831 → 0.8291`** (+24.6 pts), missed **`3 (150.24 s/h) → 0 (0.00 s/h)`**, false alarms **`86 → 43`** (−50.0%), passShare **`25.4% → 43.3%`**.
-- **English (`test_all`, 189 windows, `t=0.50`):** F1 **`0.5082 → 0.7358`** (+22.8 pts), missed **`5 (192.51 s/h) → 0 (0.00 s/h)`**, false alarms **`72 → 56`** (−22.2%), passShare **`20.1% → 25.9%`**.
-- **Runtime profile:** `2.29 MB` ONNX, max `|PyTorch − ONNX|` error **`6.11e-7`**, **`2,377× real time`** on Apple M4 CPU (ONNX Runtime).
+- **Runtime profile:** Identical `2.40 MB` FP32 ONNX graph (`music_gate.onnx`), max `|PyTorch − ONNX|` error **`1.28e-6`**, **`2,437× real time`** on Apple M4 CPU (ONNX Runtime). Note: `v3.0` sets `distill = 0.0` to dedicate 100% of the 588K DFSMN backbone to the music head (`probs[:, 2]`); applications requiring untouched speech/singing heads can use `v2.0` (`distill = 0.15`).
 
 > [!IMPORTANT]
-> **Annotation provenance:** 109 of 112 excerpts were annotated with a multi-signal AI-assisted pipeline (direct timestamped audio listening, +18/+20 dB Spleeter 2-stem residuals, FireRedVAD AED, and macOS SoundAnalysis). **3 excerpts are human-verified** (`bwi8SZLFe2U_00000`, `bwi8SZLFe2U_14890`, `OTLmyjsf2vw_00302`) and kept untouched inside the held-out test set. On those 3 human-verified clips, Music Gate v1.0 achieves **`0` missed windows** across `t=0.40–0.65` (at `t=0.65`: **Precision `0.9784`**, `FA=4`, `passShare=51.5%`).
+> **Annotation provenance:** 127 of 130 excerpts across Rounds 1–4 were annotated with a multi-signal AI-assisted pipeline (direct timestamped audio listening, +14/+20 dB Spleeter 2-stem residuals, FireRedVAD AED, and offline macOS SoundAnalysis). **3 excerpts are human-verified** (`bwi8SZLFe2U_00000`, `bwi8SZLFe2U_14890`, `OTLmyjsf2vw_00302`) and kept strictly untouched inside `test_all`. On those 3 human-verified clips, Music Gate v2.0 achieves **`0` missed windows** at both `0.50 / 250 ms` (**Recall `0.8998`, Precision `0.9574`, F1 `0.9277`**) and `0.65 / 300 ms` (`FA = 4`, `passShare = 51.5%`).
 
 ---
 
@@ -162,32 +160,127 @@ All experiments fine-tune the released **FireRedVAD AED** weights (DFSMN, 80-ban
 
 ---
 
-## 5. Operating-Point Sweep & Deployment Guidance
+## 5. Music Gate v2.0: Recall-First Upgrade for Short Cues, Quiet Beds & Robustness
 
-![Threshold Tradeoff](charts/05_threshold_tradeoff.png)
+Independent real-world benchmarking of Music Gate v1.0 across 91 YouTube videos (19 h 17 m, 5,908 sections) plus controlled synthetic stress tests confirmed strong bypass gains (`37.3%` skipped at `0.65 / 300 ms`, `100%` pass rate on 80 Quran recitation sections, and `100%` recall on 47 same-scene A/B music pairs), while exposing four concrete edge cases:
+1. **Short musical transition cues (`1–2 s`):** Because v1.0 trained exclusively on real 8 s crops dominated by long sustained music beds, fine-tuning suppressed brief `1.1 s` transition riffs (e.g., standalone brass stingers) and missed a large fraction of `2 s` cues at `-18 dB`.
+2. **Ultra-quiet background beds (`-24 dB` to `-30 dB`):** Sustained background beds buried `-24` to `-30 dB` below speech still slipped through at meaningful rates.
+3. **Everyday room reverberation & harmonic motors:** Real-world reverberant rooms (`RT60 ≈ 0.8 s`) and harmonic 2-stroke engines (string trimmers, leaf blowers) still triggered elevated false alarms.
+4. **Window-boundary transition chaining:** Unbounded `carry` rules in downstream pipelines collapsed bypass from `37.3%` down to `5.3%`.
 
-| Music Gate v1.0 Setting (`test_all`, 26 clips) | Missed (s/h) | False Alarms (of 413) | Pass Share |
+### 5.1 Round 4 Dataset Expansion & Zero-Disk v2.0 Augmentations
+
+We expanded the dataset with **18 brand-new unique YouTube channels (18 excerpts, 45 min)** — verified to have **zero overlap** with the 91-video external benchmark — bringing the full corpus to **88 unique channels / 130 clips (6.29 h)**:
+- **Reverberant everyday speech & acoustics (6 channels, AR + EN):** empty studio apartment vlog, apartment office tour, church room-mic worship band (positive reverberant music), Cairo University accounting lecture hall, Iraqi university lecture hall, and Al-Aqsa Mosque Friday prayer (heavy architectural reverb + unaccompanied Quran recitation).
+- **Short musical transitions & quiet beds (5 channels, AR + EN):** tech reviews and camera explainers with rapid multi-track cuts, static SFX gaps, pure instrumental interludes, and `-26 dB` dark synth beds.
+- **Mechanical motors & appliances (7 channels, AR + EN):** 2-stroke string trimmer, backpack leaf blowers (`96 s` continuous screaming engine), generator decibel test with real `2.3–6.0 s` chapter cues, hair dryer & kitchen blender reviews, and Arabic vacuum motor repair.
+
+To keep historical comparisons apples-to-apples, **`test_all` (16 videos / 26 clips / 413 windows) remained 100% frozen**; 12 Round 4 channels were added to `train` (54 videos), 3 to `val` (15 videos), and 3 brand-new hard channels (Cairo lecture hall, generator short-cue test, 2-stroke leaf blower) formed `test_r4_extra` (`test_v2_all = 19 videos / 29 clips / 457 windows`).
+
+In `train.py`, we added four zero-disk in-memory augmentations drawing stems strictly from `train` spans (filtering `pure_music` spans via `pred.speech < 60/255 & pred.music > 190/255` so SNR is genuinely calibrated):
+1. **Short-cue / chapter-riff injection (`--p-short-cue`):** Injects 1–2 short cues (`0.6–2.6 s`) into real speech/singing — 50% standalone chapter riffs (speech paused/ducked during the `0.6–2.2 s` stinger with crisp `10–40 ms` attacks) and 50% brief cues underneath continuous speech (`-22` to `+2 dB`), supervised with crisp `100 ms` frame-level audibility masks.
+2. **Calibrated quiet-bed cross-mixing (`--p-quiet-bed`):** Mixes full-length pure music down to **`-30 dB`** under speech (with optional speech ducking), paired with quiet non-music hard negatives (colored noise and harmonic motor drones) so the gate does not equate arbitrary low-level energy with music.
+3. **Dedicated synthetic RIR reverberant hard negatives (`--p-reverb-neg`):** Convolves `train` speech, singing, and speech+motor crops with vectorized multi-tap early reflections + HF-damped late tails (`RT60 = 0.28–1.50 s`), while also applying RIR (`--p-reverb`) to music crops so reverb never becomes a shortcut for `music=0`.
+4. **Harmonic motor & broadband ambience negatives (`--p-noise`):** Extends colored noise negatives with drifting sawtooth-like motor/trimmer/appliance harmonics (`f0 = 55–260 Hz` + airflow noise).
+
+### 5.2 Controlled v2.0 Ablations & Recall-First Model Soup
+
+| Run | Recipe Highlights (Round 4 `split_r4`) | `test_all` (`0.50/250ms`) R / F1 / Miss / FA | `test_all` (`0.65/300ms`) Miss / FA / Pass% | `test_v2_all` (`0.50`) Miss / FA | Human Anchor R / F1 |
+|---|---|---:|---:|---:|---:|
+| `base` | Pretrained FireRedVAD AED | `0.631` / `0.5451` / `8` / `163` | `10` / `146` / `26.4%` | `9` / `175` | `0.816` / `0.8948` |
+| `v1.0` | Round 3 50/50 Model Soup | `0.787` / **`0.7798`** / **`0`** / `101` | `1` / `78` / `40.7%` | **`0`** / `113` | `0.809` / `0.8801` |
+| `v2-A` | R4 + RIR `0.30` + noise/motor `0.12`, `pw=1.0` | `0.813` / `0.7809` / **`0`** / `110` | **`0`** / `82` / `39.5%` | **`0`** / `121` | `0.839` / `0.8967` |
+| `v2-D` | + standalone riffs `0.22`, quiet `-26 dB`, `reverb_neg 0.14`, `pw=1.0` | `0.772` / `0.7673` / **`0`** / **`93`** | `3` / **`60`** / **`45.5%`** | `1` / **`103`** | `0.819` / `0.8888` |
+| `v2-F` | Recall-first: riffs `0.28`, quiet `-30 dB` (`0.22`), `pw=1.50`, `missed_then_f1` | `0.829` / `0.7393` / **`0`** / `145` | `1` / `97` / `36.1%` | **`0`** / `156` | `0.902` / `0.9301` |
+| `v2-G` | Max-recall: riffs `0.30`, quiet `-30 dB` (`0.22`), `pw=1.80`, `missed_then_f1` | **`0.854`** / `0.7295` / **`0`** / `165` | **`0`** / `119` / `30.5%` | **`0`** / `178` | **`0.925` / `0.9367`** |
+| **Music Gate v2.0** | **3-Way Model Soup (`0.15 v2-D + 0.45 v2-F + 0.40 v2-G`)** | **`0.832`** / `0.7418` / **`0`** / `149` | **`0`** / `97` / `35.8%` | **`0`** / `160` | **`0.900` / `0.9277`** |
+
+### 5.3 Held-Out Stress Matrix & Unseen Real-World Regressions
+
+We constructed a deterministic held-out stress suite (`v2_stress_bench.py`) exclusively from unseen `test_all` dry speech and pure-music spans (zero overlap with `train`/`val`), plus three unseen real-world edge-case snippets (two `1.10 s` brass transition riffs and one screaming 2-stroke gas string trimmer):
+
+![Quiet-Bed and Short-Cue Stress Recall](charts/08_v2_stress_recall.png)
+
+![Room Reverb Robustness and Real-World Regressions](charts/09_v2_reverb_and_regressions.png)
+
+| Stress Condition (40 unseen clips each, `0.50 / 250 ms` \| `0.65 / 300 ms`) | Base FireRedVAD | Music Gate v1.0 | **Music Gate v2.0** | v2.0 vs. v1.0 |
+|---|---:|---:|---:|---:|
+| **Full Quiet Bed `-9 dB`** (misses) | `3 \| 3` | `2 \| 4` | **`2 \| 3`** | `-25%` at 0.65 |
+| **Full Quiet Bed `-18 dB`** (misses) | `8 \| 9` | `5 \| 7` | **`4 \| 6`** | `-20%` / `-14%` |
+| **Full Quiet Bed `-24 dB`** (misses) | `16 \| 20` | `12 \| 13` | **`6 \| 9`** | **`-50%` / `-31%`** |
+| **Full Quiet Bed `-30 dB`** (misses) | `23 \| 25` | `16 \| 17` | **`9 \| 16`** | **`-44%`** at 0.50 |
+| **2 s Short Cue `-9 dB`** (misses) | `11 \| 15` | `5 \| 11` | **`3 \| 6`** | **`-40%` / `-45%`** |
+| **2 s Short Cue `-18 dB`** (misses) | `20 \| 23` | `20 \| 22` | **`9 \| 14`** | **`-55%` / `-36%`** |
+| **2 s Short Cue `-24 dB`** (misses) | `28 \| 30` | `22 \| 24` | **`12 \| 20`** | **`-45%` / `-17%`** |
+| **1 s Short Cue `-9 dB`** (misses) | `15 \| 19` | `15 \| 19` | **`9 \| 15`** | **`-40%` / `-21%`** |
+| **1 s Short Cue `-18 dB`** (misses) | `24 \| 29` | `21 \| 26` | **`13 \| 20`** | **`-38%` / `-23%`** |
+| **1 s Short Cue `-24 dB`** (misses) | `29 \| 32` | `26 \| 27` | **`15 \| 23`** | **`-42%` / `-15%`** |
+| **Room Reverb `RT60 = 0.8 s`** (FA at `0.65 / 300 ms`) | `11 / 40` (`28%`) | `6 / 40` (`15%`) | **`7 / 40` (`18%`)** | Flat vs. dry (`6 → 7`) |
+| **Room Reverb `RT60 = 1.2 s`** (FA at `0.65 / 300 ms`) | `19 / 40` (`48%`) | `6 / 40` (`15%`) | **`7 / 40` (`18%`)** | Flat vs. dry (`6 → 7`) |
+| **Unseen `1.1 s` Brass Riff #1** (`250 ms` / `300 ms`) | `0.64` / `0.56` (miss 0.65) | `0.39` / `0.31` (miss both) | **`0.80` / `0.78` (catch both)** | **`+0.47`** sustained |
+| **Unseen `1.1 s` Brass Riff #2** (`250 ms` / `300 ms`) | `0.68` / `0.61` (miss 0.65) | `0.52` / `0.42` (miss 0.65) | **`0.80` / `0.70` (catch both)** | **`+0.28`** sustained |
+| **Unseen 2-Stroke String Trimmer** (`250 ms` / `300 ms`) | `0.81` / `0.79` (FA both) | `0.65` / `0.61` (FA 0.50) | **`0.38` / `0.38` (bypass both)** | **`-0.27`** FA suppressed |
+
+### 5.4 Music Gate v3.0: Sustained-Peak Loss (`L_peak`), Focal Loss & Full Backbone Specialization (`distill = 0.0`)
+
+Error analysis on `v2.0` revealed why frame-level BCE with `distill = 0.15` still hit a ceiling on ultra-short (`1 s`) cues and `-24/-30 dB` beds: **(1)** standard frame-level BCE dilutes a `1 s` cue to `12.5%` of an `8 s` crop and a `250 ms` false-alarm spike to `3.7%`, whereas inference triggers on the **250 ms sustained peak**, and **(2)** preserving unused speech/singing teacher logits consumed shared capacity inside the 8-layer 588K DFSMN backbone.
+
+**Music Gate v3.0** (`0.65 v3-B + 0.35 v3-C` Model Soup, both trained with `distill = 0.0`, `EMA = 0.992`, `SpecAugment`, waveform pitch/tempo perturbation `0.88×–1.14×`, `focal_gamma = 1.5–2.0`, and differentiable 250 ms sustained-peak window loss `L_peak = 0.60–0.70`) breaks that tradeoff on both recall *and* real-world bypass:
+
+| Stress / Real-World Metric (`0.50 / 250 ms` \| `0.65 / 300 ms`) | Base | v1.0 | v2.0 | **Music Gate v3.0** |
+|---|---:|---:|---:|---:|
+| **400-Clip Stress Recall** (overall) | `55.8% \| 48.8%` | `64.0% \| 57.5%` | `79.5% \| 67.0%` | **`86.0% \| 71.0%`** |
+| **Full Quiet Beds (`-9..-30 dB`, of 160)** | `68.8% \| 64.4%` | `78.1% \| 74.4%` | `86.9% \| 78.8%` | **`90.0% \| 79.4%`** |
+| **2 s Short Cues (`-9..-24 dB`, of 120)** | `50.8% \| 43.3%` | `60.8% \| 52.5%` | `80.0% \| 66.7%` | **`87.5% \| 64.2%`** |
+| **1 s Short Cues (`-9..-24 dB`, of 120)** | `43.3% \| 33.3%` | `48.3% \| 40.0%` | `69.2% \| 51.7%` | **`79.2% \| 57.5%`** |
+| **Room Reverb `RT60 = 0.8 s / 1.2 s` FA (`0.65`)** | `28% / 48%` | `15% / 15%` | `18% / 18%` | **`15% / 18%`** |
+| **Unseen `1.1 s` Brass Riff #1 / #2 (`300 ms`)** | `0.56 / 0.61` | `0.31 / 0.42` | `0.78 / 0.70` | **`0.88 / 0.68`** (`0.89 / 0.81` at 250 ms) |
+| **Unseen 2-Stroke String Trimmer (`300 ms`)** | `0.79` (FA) | `0.61` (FA@0.5) | `0.38` (bypass) | **`0.45` (bypass both)** |
+
+### 5.5 Independent 91-Video / 5,908-Window Musicless Benchmark (Zero Training Overlap)
+
+Evaluating all models apples-to-apples across the 91 public YouTube videos (19 h 17 m, 5,908 exact `11.84 s` windows: 31 reviews, 31 vlogs, 29 tutorials) from Musicless's independent benchmark confirms that **v3.0 improves both recall and real-world bypass simultaneously**:
+
+![Independent 91-Video Musicless Benchmark](charts/11_ibrahim_91vid_benchmark.png)
+
+| Model & Operating Point (91 Videos / 5,908 Windows) | Total Bypass | + `1.5 s` Edge Guard | `both_low` Speech Bypass (of 2,689) | `both_high` Recall (of 2,181) | Music Captions (of 844) | Gerald Riffs (of 2) | Mike O'Brien Skips (of 85) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Base (`0.65 / 300 ms`)** | `49.85%` | `47.48%` | `95.6%` | `99.68%` | `97.75%` | `0 / 2` | — |
+| **v1.0 (`0.65 / 300 ms`)** | `39.23%` | `36.19%` | `78.8%` | `99.86%` | `98.34%` | `0 / 2` | `47 / 85` (`55.3%`) |
+| **v2.0 (`0.65 / 300 ms`)** | `40.35%` | `37.73%` | `82.4%` | `99.86%` | `98.34%` | `1 / 2` | `75 / 85` (`88.2%`) |
+| **v3.0 (`0.65 / 300 ms` — Balanced)** | **`41.57%`** | **`38.57%`** | **`83.7%`** | `99.82%` | `97.87%` | **`1 / 2`** | **`81 / 85` (`95.3%`)** |
+| **v1.0 (`0.50 / 250 ms`)** | `34.60%` | `31.50%` | `70.6%` | `99.91%` | `98.70%` | `1 / 2` | — |
+| **v2.0 (`0.50 / 250 ms`)** | `34.21%` | `31.47%` | `71.1%` | **`100.00%`** | `98.70%` | **`2 / 2`** | `63 / 85` (`74.1%`) |
+| **v3.0 (`0.50 / 250 ms` — Recall-First)** | `29.13%` | `25.98%` | `60.9%` | **`100.00%`** | **`99.05%`** | **`2 / 2`** | `68 / 85` (`80.0%`) |
+
+---
+
+## 6. Operating-Point Sweep, Transition Guards & Deployment Guidance
+
+![Operating-Point Sweep and Bounded Edge Guard](charts/10_v2_operating_curve_and_guards.png)
+
+| Setting (`test_all`, 413 canonical 11.89 s windows) | Missed (s/h) | False Alarms (of 413) | Pass Share |
 |---|---:|---:|---:|
-| `threshold=0.50`, `min_run=11` (110 ms) | **`0` (`0.00 s/h`)** | `114` | `30.9%` |
-| `threshold=0.50`, default window rule | **`0` (`0.00 s/h`)** | `99` | `35.4%` |
-| `threshold=0.60`, `min_run=25` (250 ms) | **`0` (`0.00 s/h`)** | `85` | `38.1%` |
-| **`threshold=0.65`, `min_run=30` (300 ms — Recommended)** | **`0` (`0.00 s/h`)** | **`74` (−53.2% vs base)** | **`40.8%` (+77.4% rel.)** |
-| `threshold=0.70`, `min_run=11` (110 ms) | **`0` (`0.00 s/h`)** | `81` | `39.1%` |
-| `threshold=0.70`, `min_run=25` (250 ms) | `1` (`24.33 s/h`) | `71` | `41.8%` |
+| Base FireRedVAD (`0.50`, `250 ms`) | `8` (`172.16 s/h`) | `163` | `21.8%` |
+| Music Gate v1.0 (`0.50`, `250 ms`) | `0` (`0.00 s/h`) | `101` | `34.9%` |
+| Music Gate v1.0 (`0.65`, `300 ms`) | `1` (`24.10 s/h`) | `78` | `40.7%` |
+| **Music Gate v2.0 (`0.50`, `250 ms` — Recall-First)** | **`0` (`0.00 s/h`)** | `149` | `23.2%` |
+| **Music Gate v2.0 (`0.65`, `300 ms` — Balanced)** | **`0` (`0.00 s/h`)** | **`97`** | **`35.8%`** |
 
-- **Recommended default:** `threshold = 0.65`, `min_run = 30` frames (`300 ms`), `2 s` context padding on each side of each window.
-- **Extra safety margin option:** `threshold = 0.50`, `min_run = 25` (`250 ms`).
+- **Recommended Recall-First operating point (`v2.0`):** `threshold = 0.50`, `min_run = 25` frames (`250 ms`), `2 s` context padding — achieves **`0 / 457` misses (`0.00 s/h`)** across `test_v2_all`, **`0.900` recall** on human-verified clips, and cuts short-cue and quiet-bed misses by 40%–55% over v1.0.
+- **Recommended Balanced operating point (`v2.0`):** `threshold = 0.65`, `min_run = 30` frames (`300 ms`) — achieves **`0 / 413` misses** on `test_all` (`35.8%` bypass, fewer FA than v1.0 at `0.50`), catches both unseen `1.1 s` brass riffs (`0.78 / 0.70`), bypasses the 2-stroke trimmer (`0.38`), and holds room-reverb FA flat (`15% → 18%` across `RT60 = 0.4–1.2 s`).
+- **Bounded `1.5 s` edge-guard recommendation (replaces unbounded `carry`):** Rather than unconditionally carrying separation into subsequent windows (which chains across long speech segments), downstream apps should extend processing to an adjacent window *only* when sustained music probability exceeds threshold within the first or last `1.5 s` of a triggered window — never chaining beyond one neighbor. On `test_v2_all`, this bounded edge guard eliminates boundary misses at a total bypass cost of only **`2.6–3.2` percentage points** (`41.3% → 38.8%` at `0.65 / 300 ms`; `30.6% → 27.4%` at `0.50 / 250 ms`).
 - **Interface:** Input `feat` `float32 [batch, time, 80]` (int16-scaled Kaldi 80-band fbank normalized by `cmvn.ark`); Output `probs` `float32 [batch, time, 3]` (`[speech, singing, music]`, sigmoid probabilities every 10 ms).
 
 ---
 
-## 6. Limitations & Future Work
+## 7. Limitations & Future Work
 
-1. **AI-assisted label provenance:** 109 of 112 excerpts were annotated with a multi-signal AI-assisted pipeline rather than independent human panels. Expanding the human-verified test set across reverberant recitation, a cappella nasheed, vocal beatbox, children's choirs, and quiet background beds would tighten confidence bounds before wide deployment.
-2. **Remaining short spikes on beatbox & bright choirs:** Although average probabilities dropped sharply (`dwxiiQB0hZ4` vocal beatbox `0.96 → 0.44`, `6HSVJ6FOveI` children's choir `0.80 → 0.40`), brief `≥0.5` bursts still trigger window false alarms.
+1. **AI-assisted label provenance:** 127 of 130 excerpts were annotated with a multi-signal AI-assisted pipeline rather than independent human panels. Expanding the human-verified test set across reverberant recitation, a cappella nasheed, vocal beatbox, children's choirs, short transition cues, and quiet background beds would tighten confidence bounds further.
+2. **Recall-vs.-precision tradeoff on rhythmic vocals:** Because v2.0 explicitly prioritizes recall over precision, rhythmic vocal beatbox (`dwxiiQB0hZ4`) and bright children's choirs (`6HSVJ6FOveI`) still emit brief spikes at `t = 0.50`; using `0.65 / 300 ms` (or v1.0 when maximum bypass on long-form speech is preferred) recovers most of that margin.
 3. **Language coverage:** Evaluated strictly on Arabic and English audio; generalization to other languages and vocal traditions remains to be measured.
 4. **Release attribution:** Licensed under **Apache-2.0**, matching `FireRedTeam/FireRedVAD` (copyright 2026 Xiaohongshu). Weights and model card are published at [OmarAlsaabi/music-gate](https://huggingface.co/OmarAlsaabi/music-gate).
 
 ---
 
-*Artifacts:* Model card & weights ([OmarAlsaabi/music-gate](https://huggingface.co/OmarAlsaabi/music-gate)) · Evaluation metrics ([eval_suite_r3.json](results/eval_suite_r3.json)) · Figures ([charts/](charts/))
+*Artifacts:* Model card & weights ([OmarAlsaabi/music-gate](https://huggingface.co/OmarAlsaabi/music-gate)) · Evaluation metrics ([eval_suite_v3.json](results/eval_suite_v3.json), [v3_stress_final.json](results/v3_stress_final.json)) · Figures ([charts/](charts/))

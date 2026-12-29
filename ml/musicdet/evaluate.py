@@ -28,7 +28,7 @@ def has_run(values: np.ndarray, threshold: float = 0.5, run: int = MIN_RUN) -> b
     return bool((np.convolve(above, np.ones(run, np.int32), mode="valid") >= run).any())
 
 
-def score(clips_probs, threshold: float = 0.5) -> dict:
+def score(clips_probs, threshold: float = 0.5, min_run: int = MIN_RUN) -> dict:
     """clips_probs: [(music_probs, music_target, mask)] per clip."""
     tp = fp = fn = 0
     windows = misses = false_alarms = passes = 0
@@ -52,8 +52,8 @@ def score(clips_probs, threshold: float = 0.5) -> dict:
             if not labelled:
                 continue
             windows += 1
-            really = has_run(np.where(valid[a:b], target[a:b], 0), 0.5)
-            separated = has_run(probs[max(0, a - PAD_FRAMES):min(frames, b + PAD_FRAMES)], threshold)
+            really = has_run(np.where(valid[a:b], target[a:b], 0), 0.5, MIN_RUN)
+            separated = has_run(probs[max(0, a - PAD_FRAMES):min(frames, b + PAD_FRAMES)], threshold, min_run)
             music_seconds += float((truth[a:b] & valid[a:b]).sum()) / 100
             if not separated:
                 passes += 1

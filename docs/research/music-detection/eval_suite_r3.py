@@ -72,46 +72,9 @@ def pack(cs, probs_by_id):
 
 
 def eval_min_run(cs, probs_by_id, threshold: float, min_run: int, pad: int = 200):
-    tp = fp = fn = 0
-    wt = wm = wf = wp = 0
-    miss_s = tot_s = 0.0
-    win = 1200
-    for c in cs:
-        p = probs_by_id[c.id]
-        n = min(len(p), len(c.music))
-        pred = p[:n, 2] >= threshold
-        truth = c.music[:n] > 0.5
-        mask = c.mask[:n] > 0.5
-        tp += int((pred & truth & mask).sum())
-        fp += int((pred & ~truth & mask).sum())
-        fn += int((~pred & truth & mask).sum())
-        for s in range(0, n, win):
-            e = min(n, s + win)
-            if e - s < 200 or not mask[s:e].any():
-                continue
-            ps, pe = max(0, s - pad), min(n, e + pad)
-            hit = False; run = 0
-            for v in pred[ps:pe]:
-                run = run + 1 if v else 0
-                if run >= min_run:
-                    hit = True; break
-            ms = float((truth[s:e] & mask[s:e]).sum()) / 100.0
-            has = ms >= 0.5
-            wt += 1; tot_s += ms
-            if not hit:
-                wp += 1
-                if has:
-                    wm += 1; miss_s += ms
-            elif not has:
-                wf += 1
-    prec = tp / max(tp + fp, 1); rec = tp / max(tp + fn, 1)
-    f1 = 2 * prec * rec / max(prec + rec, 1e-9)
-    return {
-        "threshold": threshold, "minRunFrames": min_run,
-        "frames": {"precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4)},
-        "windows": {"total": wt, "missed": wm, "falseAlarms": wf, "passed": wp, "passShare": round(wp / max(wt, 1), 4)},
-        "missedMusicSecondsPerHourOfMusic": round(3600.0 * miss_s / max(tot_s, 1e-6), 2),
-    }
+    """Canonical single-denominator window evaluator delegating directly to musicdet.evaluate.score."""
+    r = score(pack(cs, probs_by_id), threshold=threshold, min_run=min_run)
+    return {"threshold": threshold, "minRunFrames": min_run, **r}
 
 
 def main():

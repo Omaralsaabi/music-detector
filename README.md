@@ -2,58 +2,55 @@
 
 **Music Gate** is a frame-level (10 ms) **music detector** designed to run fast on-device (phones, desktop, browser). It gates audio windows containing music so downstream apps only run source separation where music is actually present, leaving pure speech, recitation, adhan, a cappella nasheed, and natural ambience untouched.
 
-Fine-tuned from **FireRedVAD AED** (`FireRedTeam/FireRedVAD`, Apache-2.0, commit `c30ec49e`). Same DFSMN architecture, input/output tensors, and `cmvn.ark` stats — a **drop-in 2.29 MB ONNX replacement** running at **~2,377× real time** on Apple M4 CPU.
+Fine-tuned from **FireRedVAD AED** (`FireRedTeam/FireRedVAD`, Apache-2.0, commit `c30ec49e`). Same DFSMN architecture, input/output tensors, and `cmvn.ark` stats — a **drop-in 2.40 MB ONNX replacement** running at **~2,437× real time** on Apple M4 CPU.
 
-**`v1.0`** is a **50/50 weight average (Model Soup)** of two Round 3 fine-tunes (`exp_g_r3_aug` + `exp_k_r3_noise_aug`):
-- **`exp_g_r3_aug`**: real-only Round 3 training with EQ/gain augmentation (`p_aug=0.5`, `pos_weight=1.0`, `distill=0.15`, `lr=8e-5`, step 350).
-- **`exp_k_r3_noise_aug`**: identical recipe plus zero-disk synthetic broadband noise/rain/ocean/wind negatives (`p_noise=0.12`, step 400).
+**`v3.0` (Recall-First, `L_peak` + `distill = 0.0`)** is a **2-way Model Soup (`0.65 v3-B + 0.35 v3-C`)** trained on an **88-channel, 6.29-hour** real-world AR/EN dataset with a differentiable **250 ms sustained-peak window loss (`L_peak`)**, **focal frame loss (`gamma = 1.5–2.0`)**, **SpecAugment**, **waveform pitch/tempo perturbation**, **EMA (`0.992`)**, and **zero teacher distillation (`distill = 0.0`)** — dedicating 100% of the 588K DFSMN backbone to music detection (`probs[:, 2]`).
 
 ---
 
-## Performance Summary (26 Unseen Test Clips, 16 Unique AR/EN Channels)
+## Performance Summary
 
-Evaluated with `evaluate.py` (12 s windows, 2 s padding, 110 ms default trigger run unless noted):
+### 1. Independent 91-Video / 5,908-Window Musicless Benchmark (Zero Training Overlap)
 
-| Model | `test_all` Missed (s/h) | `test_all` FA (of 413) | `test_all` Pass% | `test_all` Frame F1 | `test_r3_extra` FA (of 74) | Frozen `test_r2` FA (of 339) |
-|---|---:|---:|---:|---:|---:|---:|
-| Base FireRedVAD AED | `8` (`172.16 s/h`) | `158` | `23.0%` | `0.5451` | `33` | `125` |
-| Round 2 Winner (`exp_d_low_distill`) | **`0` (`0.00 s/h`)** | `128` | `28.3%` | `0.7707` | `46` | `82` |
-| Round 3 Aug (`exp_g_r3_aug`) | **`0` (`0.00 s/h`)** | `105` | `33.9%` | **`0.7804`** | `40` | **`65`** |
-| Round 3 + Noise Neg (`exp_k_r3_noise_aug`) | **`0` (`0.00 s/h`)** | `102` | `34.6%` | `0.7761` | `31` | `71` |
-| **`v1.0` (`threshold=0.50`)** | **`0` (`0.00 s/h`)** | **`99`** (−37.3%) | **`35.4%`** | **`0.7798`** | **`28`** | `71` |
-| **`v1.0` (`threshold=0.65, min_run=30`)** | **`0` (`0.00 s/h`)** | **`74`** (−53.2%) | **`40.8%`** | `0.7715`* | — | — |
+| Model & Operating Point | Total Bypass (of 5,908) | + Bounded `1.5 s` Edge Guard | `both_low` Speech Bypass (of 2,689) | `both_high` Recall (of 2,181) | Music Captions (of 844) | Gerald `1.1 s` Riffs (of 2) | Mike O'Brien Trimmer Skips (of 85) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base FireRedVAD (`0.65 / 300 ms`) | `49.85%` | `47.48%` | `95.6%` | `99.68%` | `97.75%` | `0 / 2` | — |
+| Music Gate `v1.0` (`0.65 / 300 ms`) | `39.23%` | `36.19%` | `78.8%` | `99.86%` | `98.34%` | `0 / 2` | `47 / 85` (`55.3%`) |
+| Music Gate `v2.0` (`0.65 / 300 ms`) | `40.35%` | `37.73%` | `82.4%` | `99.86%` | `98.34%` | `1 / 2` | `75 / 85` (`88.2%`) |
+| **`v3.0` (`0.65 / 300 ms` — Balanced)** | **`41.57%`** | **`38.57%`** | **`83.7%`** | `99.82%` | `97.87%` | **`1 / 2`** | **`81 / 85` (`95.3%`)** |
+| Music Gate `v1.0` (`0.50 / 250 ms`) | `34.60%` | `31.50%` | `70.6%` | `99.91%` | `98.70%` | `1 / 2` | — |
+| Music Gate `v2.0` (`0.50 / 250 ms`) | `34.21%` | `31.47%` | `71.1%` | **`100.00%`** | `98.70%` | **`2 / 2`** | `63 / 85` (`74.1%`) |
+| **`v3.0` (`0.50 / 250 ms` — Recall-First)** | `29.13%` | `25.98%` | `60.9%` | **`100.00%`** | **`99.05%`** | **`2 / 2`** | `68 / 85` (`80.0%`) |
 
-*\*Frame F1 at `t=0.65` (10 ms frame score); `min_run=30` (300 ms) controls window triggering.*
+### 2. Held-Out 400-Clip Stress Suite & Canonical Test Set (`test_v2_all`, 457 windows)
 
-### Language Breakdown (`test_all`, `threshold=0.50`)
-- **Arabic (`224` windows):** F1 `0.5831 →` **`0.8291`** (+24.6 pts), missed `3 (150.24 s/h) →` **`0 (0.00 s/h)`**, FA `86 →` **`43`** (−50.0%), passShare `25.4% →` **`43.3%`**.
-- **English (`189` windows):** F1 `0.5082 →` **`0.7358`** (+22.8 pts), missed `5 (192.51 s/h) →` **`0 (0.00 s/h)`**, FA `72 →` **`56`** (−22.2%), passShare `20.1% →` **`25.9%`**.
+| Benchmark (`0.50 / 250 ms` \| `0.65 / 300 ms`) | Base FireRedVAD | Music Gate `v1.0` | Music Gate `v2.0` | **Music Gate `v3.0`** |
+|---|---:|---:|---:|---:|
+| **400-Clip Overall Stress Recall** | `55.8% \| 48.8%` | `64.0% \| 57.5%` | `79.5% \| 67.0%` | **`86.0% \| 71.0%`** |
+| Full Quiet Beds (`-9..-30 dB`, of 160) | `68.8% \| 64.4%` | `78.1% \| 74.4%` | `86.9% \| 78.8%` | **`90.0% \| 79.4%`** |
+| 2 s Short Cues (`-9..-24 dB`, of 120) | `50.8% \| 43.3%` | `60.8% \| 52.5%` | `80.0% \| 66.7%` | **`87.5% \| 64.2%`** |
+| 1 s Short Cues (`-9..-24 dB`, of 120) | `43.3% \| 33.3%` | `48.3% \| 40.0%` | `69.2% \| 51.7%` | **`79.2% \| 57.5%`** |
+| Room Reverb `RT60 = 0.8 s / 1.2 s` FA (`0.65`) | `28% / 48%` | `15% / 15%` | `18% / 18%` | **`15% / 18%`** |
+| Unseen `1.1 s` Brass Riff #1 / #2 (`250 ms`) | `0.64 / 0.68` | `0.39 / 0.52` | `0.80 / 0.80` | **`0.89 / 0.81`** (`0.88 / 0.68` at 300 ms) |
+| Unseen 2-Stroke Trimmer (`250 \| 300 ms`) | `0.81 \| 0.79` (FA) | `0.65 \| 0.61` (FA@0.5) | `0.38 \| 0.38` | **`0.46 \| 0.45` (bypass both)** |
+| **`test_v2_all` (457 win) Missed** | `9 \| 11` | `0 \| 1` | `0 \| 1` | **`0 \| 2`** (`40.7%` pass at `0.65`) |
+| **Human-Verified Anchor (3 clips) R / F1 (`0.50`)** | `0.816 / 0.895` | `0.809 / 0.880` | `0.900 / 0.928` | **`0.889 / 0.918` (`0` miss, `FA=3` at `0.65`)** |
+| **Rain & Thunder FA (`PWq9oL_BIY0`)** | `0 \| 0` | `0 \| 0` | `0 \| 0` | **`0 \| 0`** |
 
-### Human-Verified Anchor Check (3 clips untouched in `test_r2`)
-On `bwi8SZLFe2U_00000`, `bwi8SZLFe2U_14890`, and `OTLmyjsf2vw_00302`:
-- `t=0.50`: **0 missed**, Precision `0.9645`, Recall `0.8094`, F1 `0.8801`, FA `6`, passShare `48.5%`
-- `t=0.65`: **0 missed**, Precision **`0.9784`**, Recall `0.7666`, F1 `0.8597`, FA `4`, passShare **`51.5%`**
-
-*(Base FireRedVAD on those 3 clips: 0 missed, P=`0.9911`, R=`0.8156`, F1=`0.8948`, FA=`0`, passShare=`57.4%`.)*
-
-### Standout Failure-Mode Improvements (`test_all`, `t=0.50`)
-- **Quiet background music recovered:** DW Arabic doc `ON7V2XiQFrM_01406` (`3 → 0` missed, `p_mean: 0.32 → 0.73`), gaming score `T4DN0SMW1JE_01158` (`2 → 0` missed, F1 `0.53 → 0.91`), Johnny Harris explainer `qsO-rULEfrk_00000` (`2 → 0` missed).
-- **Reverberant voices & speech suppressed:** Quran recitation `3f3xpW5oe4o` (`29 → 3` FA, `p_mean: 0.67 → 0.03`), echo chapel chant `TGCa2kyHFpM` (`16 → 3` FA, `p_mean: 0.47 → 0.05`), mosque-reverb lecture `eKuM3DJNelY_00000` (`11 → 2` FA), Arabic stand-up `RrDuIvP4-KY_00000` (`6 → 2` FA).
-- **Broadband ambience fixed (zero test leakage):** rain & thunder `PWq9oL_BIY0` (`12 FA` in `exp_g` → **`0 FA`** in `v1.0`, `p_mean: 0.19 → 0.02`), ocean waves `Ee6FlEDhaMM` (`2 → 0` FA in `val`).
-
-![Round 1 to Round 3 Progression](charts/04_before_after_comparison.png)
-![Hard-Negative False-Alarm Reduction](charts/07_hard_negative_breakdown.png)
-![Operating-Point Sweep](charts/05_threshold_tradeoff.png)
-![Probability Timelines](charts/06_timeline_case_studies.png)
+![Held-Out 400-Clip Stress Benchmark](docs/research/music-detection/charts/08_v2_stress_recall.png)
+![Room Reverb and Real-World Regressions](docs/research/music-detection/charts/09_v2_reverb_and_regressions.png)
+![Independent 91-Video Musicless Benchmark](docs/research/music-detection/charts/11_ibrahim_91vid_benchmark.png)
 
 ---
 
 ## Interface & Usage
 
 - **Input `feat`**: `float32 [batch, time, 80]` — normalized 80-band Kaldi fbank from 16 kHz mono audio (`kaldi-native-fbank` defaults: 25 ms frame / 10 ms shift, `snip_edges=True`, `dither=0`, int16-scaled samples `audio * 32768.0`), normalized with global stats from `cmvn.ark` (`(fbank - mean) * istd`).
-- **Output `probs`**: `float32 [batch, time, 3]` — sigmoid probabilities `[speech, singing, music]` per 10 ms frame.
-- **Temporal context**: each output frame depends on `1.52 s` past and `1.60 s` future; chunking with `2 s` overlap/padding matches full-file inference.
-- **Recommended operating point**: `threshold = 0.65`, `min_run = 30` frames (`300 ms`), padded `2 s` on each side (achieves **`0.00 s/h` missed**, **`74` FA**, **`40.8%` passShare** on `test_all`). Use `threshold = 0.50`, `min_run = 25` (`250 ms`) if you prefer maximum safety margin.
+- **Output `probs`**: `float32 [batch, time, 3]` — read `probs[:, 2]` for per-10 ms **music** probability. *(Note: in `v3.0`, `distill = 0.0` specializes the backbone purely for `probs[:, 2]`; channels `0` and `1` are unused. Use `v2.0` if you also need distilled speech/singing heads.)*
+- **Recommended operating points (`v3.0`)**:
+  - **Recall-First:** `threshold = 0.50`, `min_run = 25` frames (`250 ms`), `2 s` padding (`100.0%` `both_high` and `99.05%` music-caption recall on 91 unseen videos, `86.0%` stress recall, `0 / 457` misses on `test_v2_all`).
+  - **Balanced:** `threshold = 0.65`, `min_run = 30` frames (`300 ms`), `2 s` padding (`41.57%` total bypass and `83.7%` speech bypass on 91 unseen videos, flat `15–18%` reverb FA, `95.3%` bypass on the trimmer/review video).
+- **Transition-guard recommendation:** Replace unbounded `carry` logic with a **bounded `1.5 s` edge guard** (extend separation to a single adjacent window only when music stays above threshold inside the first/last `1.5 s` of a triggered window, never chaining). Preserves **`38.57%`** bypass at `0.65 / 300 ms` across 91 videos (vs. `5.31%` with legacy carry).
 
 ### Minimal Python Example (ONNX Runtime)
 
@@ -85,37 +82,15 @@ music_prob = probs[:, 2]  # shape: [time], every 10 ms
 
 ---
 
-## Training Data & Procedure
-
-- **Dataset**: 112 excerpts from **70 unique YouTube channels** (34 Arabic / 36 English, **5.54 hours**): `music` 37.3%, `singing` (voices only, zero instruments/duff) 27.2%, speech/ambience/SFX 35.5%, `unsure` 0.0%.
-  - **Strict video-level split**: `train` (42 videos / 68 clips), `val` (12 videos / 18 clips), frozen `test_r2` (12 videos / 20 clips), unseen `test_r3_extra` (4 videos / 6 clips).
-- **Labeling policy**:
-  - `music`: *any* instrument, beat, synth, drum, or percussion (including duff/daf) at *any* loudness — including singing/nasheed/recitation accompanied by instruments.
-  - `singing`: strictly voices only (Quran recitation, adhan, takbir, a cappella nasheed, choir, chanting, humming).
-  - Unmarked: speech, laughter, applause, crowds, rain, ocean, wind, birds, cafe chatter, ASMR, SFX, silence.
-- **Optimization**: AdamW, `batch=32`, `8.0 s` crops, `pos_weight=1.0`, frozen base-teacher distillation `distill=0.15` (preserving speech & singing heads: `speech_mae=0.0545`, `singing_mae=0.0989` on `test_all`), cosine LR decay, random EQ tilt + gain jitter (`-10..+6 dB`), plus synthetic colored/modulated broadband noise negatives (`p_noise=0.12` in `exp_k`).
-- **Model averaging**: 50/50 floating-point weight average of `exp_g_r3_aug` (step 350) and `exp_k_r3_noise_aug` (step 400); internal run ID: `soup_r3_gk`.
-- **ONNX verification**: max `|PyTorch − ONNX|` parity = **`6.11e-7`**; CPU throughput = **`2,377× RT`**.
-
----
-
-## Limitations & Intended Use
-
-- **Label provenance**: 109 of 112 training/eval clips were annotated via a multi-signal AI-assisted pipeline (direct timestamped audio listening + +18/+20 dB Spleeter 2-stem residuals + FireRedVAD + offline macOS SoundAnalysis). Only 3 clips (`bwi8SZLFe2U_00000`, `bwi8SZLFe2U_14890`, `OTLmyjsf2vw_00302`) are human/user-verified; additional human spot-checks on vocal-beatbox clips (`IxwdZLtMf7I`, `dwxiiQB0hZ4`, `ojRj2JK5oCI`) and kids choirs (`6HSVJ6FOveI`) are recommended before wide production release.
-- **Remaining false alarms**: rhythmic vocal beatbox (`dwxiiQB0hZ4`) and bright children's choirs (`6HSVJ6FOveI`) can still emit brief `≥0.5` spikes even though average probabilities dropped substantially.
-- **Language scope**: evaluated on Arabic and English audio only; performance on other languages and singing traditions has not been measured yet.
-
----
-
-## Files & Checksums
+## Files & Checksums (`v3.0`)
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `music_gate.onnx` | 2.40 MB | `37e201dba9f926e43cfb6ab7cf9042f8afef72fbe8c2de430ec684c92747832a` |
+| `music_gate.onnx` (`v3.0`) | 2.40 MB | `04ca3b0fa19ec91cf679637fb1284b4f73e2065f2fb0df80ec0cf64ad12ae24e` |
 | `cmvn.ark` | 1.3 KB | `c87f6f13edf0f0ec7535ddfc9cc3387d9268cb234b70182d566c5e2edf3ca473` |
-| `config.json` | ~5 KB | Metadata, parent run configs & metrics |
+| `config.json` | ~0.7 KB | Operating points, feature config & checksum |
 
-*(If using this file as a drop-in inside an app expecting `fireredvad_aed.onnx`, simply rename `music_gate.onnx` when bundling.)*
+*(Drop-in replacement for `fireredvad_aed.onnx`.)*
 
 ## License & Attribution
 
